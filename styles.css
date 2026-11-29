@@ -483,6 +483,19 @@ li.wrong {
     text-decoration: underline;
 }
 
+.grammar-full-reference-link {
+    display: block;
+    margin: -6px 0 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    text-decoration: none;
+}
+
+.grammar-full-reference-link:hover {
+    text-decoration: underline;
+}
+
 .roadmap {
     background: var(--bg);
     border: 1px solid var(--border);
