@@ -513,6 +513,14 @@ function renderGrammar() {
     grammarTopics.forEach(topic => grammarListEl.appendChild(buildGrammarCard(topic)));
 
     addGroupHeading('Граматика B2');
+    const fullReferenceLink = document.createElement('a');
+    fullReferenceLink.className = 'grammar-full-reference-link';
+    fullReferenceLink.href = 'grammar-b2/index.html';
+    fullReferenceLink.target = '_blank';
+    fullReferenceLink.rel = 'noopener';
+    fullReferenceLink.textContent = '📖 Повний довідник з усіх тем B2 →';
+    grammarListEl.appendChild(fullReferenceLink);
+
     const roadmap = document.createElement('div');
     roadmap.className = 'roadmap';
     roadmap.id = 'grammarRoadmap';
