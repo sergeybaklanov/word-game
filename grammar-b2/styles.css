@@ -444,6 +444,12 @@ main {
   letter-spacing: .04em;
 }
 
+.callout-body a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 /* ═══════════════════════════════════════════
    COMPARE CARDS
    ═══════════════════════════════════════════ */
