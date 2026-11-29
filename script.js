@@ -10,9 +10,9 @@ const PLAN_PROGRESS_KEY = 'wordGamePlanProgress.v1';
 const GRAMMAR_PROGRESS_KEY = 'wordGameGrammarProgress.v1';
 const GRAMMAR_ROADMAP = [
     { stage: 'Часи', topicIds: ['present-tenses', 'past-tenses', 'future-tenses', 'stative-verbs', 'tense-contrasts'] },
-    { stage: 'Структури', topicIds: ['conditionals', 'reported-speech', 'passive-voice'] },
+    { stage: 'Структури', topicIds: ['conditionals', 'reported-speech', 'passive-voice', 'modal-verbs', 'causative', 'participle-clauses'] },
     { stage: 'Нюанси значення', topicIds: ['past-habits', 'wishes-regrets', 'future-plans'] },
-    { stage: 'Лексична граматика', topicIds: ['comparing', 'get-phrases', 'giving-advice', 'infinitive-forms'] },
+    { stage: 'Лексична граматика', topicIds: ['comparing', 'get-phrases', 'giving-advice', 'infinitive-forms', 'articles', 'countable-uncountable', 'quantifiers', 'each-every-both', 'prepositions', 'adjectives-adverbs'] },
 ];
 const CATEGORY_ORDER = ['mixed', ...Object.keys(vocabulary)];
 const categoryChipLabels = { mixed: 'Змішано (усі теми)', ...categoryLabels };
