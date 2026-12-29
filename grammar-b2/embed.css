@@ -387,6 +387,20 @@
   height: auto;
 }
 
+/* Flow-diagram node groups (e.g. the future-plans decision tree) */
+.b2-embed .diagram-wrap svg text.th { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.b2-embed .diagram-wrap svg text.ts { font-size: 10px; fill: var(--muted); }
+
+.b2-embed .diagram-wrap svg .c-gray rect   { fill: var(--rule); stroke: var(--hint); }
+.b2-embed .diagram-wrap svg .c-purple rect { fill: #f3eefc; stroke: #7c3aed; }
+.b2-embed .diagram-wrap svg .c-teal rect   { fill: #e6f7f6; stroke: #0f766e; }
+.b2-embed .diagram-wrap svg .c-amber rect  { fill: #fef9ec; stroke: var(--warn); }
+.b2-embed .diagram-wrap svg .c-blue rect   { fill: #eaf4fb; stroke: var(--accent2); }
+.b2-embed .diagram-wrap svg .c-green rect  { fill: #edfaf3; stroke: var(--accent3); }
+.b2-embed .diagram-wrap svg .c-coral rect  { fill: #fbe9e0; stroke: var(--accent); }
+.b2-embed .diagram-wrap svg .c-pink rect   { fill: #fdeef3; stroke: #be185d; }
+.b2-embed .diagram-wrap svg .c-red rect    { fill: #fdecea; stroke: #b91c1c; }
+
 /* ── Conditional table ── */
 .b2-embed .cond-row {
   display: grid;
@@ -470,6 +484,14 @@
 [data-theme="dark"] .b2-embed .callout.tip  { background: #16261f; }
 [data-theme="dark"] .b2-embed .callout.err  { background: #2e1d15; }
 [data-theme="dark"] .b2-embed .formula      { background: #1c1a16; }
+[data-theme="dark"] .b2-embed .diagram-wrap svg .c-purple rect { fill: #241f33; }
+[data-theme="dark"] .b2-embed .diagram-wrap svg .c-teal rect   { fill: #14282a; }
+[data-theme="dark"] .b2-embed .diagram-wrap svg .c-amber rect  { fill: #332c14; }
+[data-theme="dark"] .b2-embed .diagram-wrap svg .c-blue rect   { fill: #16222c; }
+[data-theme="dark"] .b2-embed .diagram-wrap svg .c-green rect  { fill: #16261f; }
+[data-theme="dark"] .b2-embed .diagram-wrap svg .c-coral rect  { fill: #2e1d15; }
+[data-theme="dark"] .b2-embed .diagram-wrap svg .c-pink rect   { fill: #2e1626; }
+[data-theme="dark"] .b2-embed .diagram-wrap svg .c-red rect    { fill: #331616; }
 [data-theme="dark"] .b2-embed .ex-table thead th { background: #2b2619; color: #a99d87; }
 [data-theme="dark"] .b2-embed .ex-table tbody tr:hover { background: #2e2819; }
 [data-theme="dark"] .b2-embed .cond-head .cond-cell { background: #2b2619; color: #a99d87; }

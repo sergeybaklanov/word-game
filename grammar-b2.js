@@ -260,6 +260,7 @@ const grammarB2Topics = [
                     'Personal advice (особиста порада, з власного досвіду): Personally, I\'d + V1 · If I were you, I\'d + V1 (той самий unreal were, що й у другому умовному).',
                     'Stronger advice (сильніша порада, майже настанова): It\'s high time you + Past Simple · You\'d be better off + V-ing · You really ought to + V1',
                     'Warning (застереження, найпряміший рівень): Whatever you do, don\'t + V1 · I\'d steer clear of + noun/V-ing · The last thing you want to do is + V1 · You\'ll really regret it if you don\'t + V1',
+                    'Шкала інтенсивності на сторінці-довіднику показує всі 4 рівні поруч, кольорами від спокійного до тривожного — зручно для вибору правильного тону.',
                 ],
                 examples: [
                     { en: 'Have you thought about talking to someone?', uk: 'Ти не думав про те, щоб з кимось поговорити?' },
@@ -330,6 +331,7 @@ const grammarB2Topics = [
                     'Perfect infinitive (to have + V3): дія відбулася РАНІШЕ за головне дієслово і вже завершена: "She claims to have met the president."',
                     'Perfect passive infinitive (to have been + V3): те саме, але в пасиві: "The painting is believed to have been stolen in the 1990s."',
                     'Perfect continuous infinitive (to have been + V-ing): тривала дія, що почалася раніше і або тривала якийсь час, або її результат помітний зараз: "He appeared to have been running for hours."',
+                    'Зведена табличка на сторінці-довіднику показує всі 6 форм одразу як матрицю "час × активний/пасивний стан".',
                 ],
                 examples: [
                     { en: 'He seems to be avoiding me.', uk: 'Здається, він мене уникає.' },
@@ -954,6 +956,7 @@ const grammarB2Topics = [
                     'mustn\'t vs don\'t have to — mustn\'t = заборонено, don\'t have to = немає необхідності (не заборона!).',
                     'should/ought to — порада, менш категорична за must: "You should see a doctor."',
                     'may/might/could — можливість у теперішньому/майбутньому, невпевненість: "It might rain later."',
+                    'Зведена табличка на сторінці-довіднику показує всі 5 функцій модальних дієслів (здатність/дозвіл/обов\'язок/порада/можливість) в один погляд.',
                 ],
                 examples: [
                     { en: 'She can speak three languages.', uk: 'Вона вміє говорити трьома мовами.' },
@@ -969,6 +972,7 @@ const grammarB2Topics = [
                     'might have / could have + V3 — невпевнений, можливий висновок про минуле.',
                     'should have / shouldn\'t have + V3 — критика або жаль про минулу дію (яка сталась або не сталась).',
                     'needn\'t have + V3 — дія була зроблена, але виявилася непотрібною (контраст з didn\'t need to).',
+                    'Шкала впевненості на сторінці-довіднику впорядковує всі форми від "точно сталось" до "точно не сталось", включно з needn\'t have.',
                 ],
                 examples: [
                     { en: "She must have left already — her coat isn't here.", uk: 'Вона, напевно, вже пішла — її пальта тут немає.' },
@@ -1249,6 +1253,7 @@ const grammarB2Topics = [
                     'Some вживається у стверджувальних реченнях для невизначеної кількості: "I have some money." Any — у заперечних реченнях і загальних питаннях: "I don\'t have any money." "Do you have any money?"',
                     'Some також вживається в питаннях-пропозиціях або проханнях, коли очікуємо позитивну відповідь: "Would you like some tea?" "Could I have some water, please?"',
                     'Той самий принцип (some → стверджувальні, any → заперечення/питання) працює і для складних слів: somebody/anybody, something/anything, somewhere/anywhere. А "any" у стверджувальному реченні означає «будь-який, байдуже який»: "You can take any seat you like."',
+                    'Зведена табличка на сторінці-довіднику зіставляє найчастіші плутані пари (a few/few, a little/little, some/any) одразу — зручно звірити значення й приклад.',
                 ],
                 examples: [
                     { en: 'Would you like some coffee before we start?', uk: 'Хочете кави перед початком?' },
@@ -1313,6 +1318,7 @@ const grammarB2Topics = [
                     'None (of) = заперечна форма all для трьох і більше, формально однина, у розмовній мові частіше множина: "None of the students has/have finished."',
                     'Парні сполучники: either...or (один або інший) і neither...nor (ні той, ні інший): "You can have either tea or coffee." / "I like neither tea nor coffee."',
                     'Поширена помилка: both завжди вживається з дієсловом у множині, на відміну від each/every/either/neither: ✗ "Both of them is ready." ✓ "Both of them are ready."',
+                    'Зведена табличка на сторінці-довіднику порівнює всі шість слів разом: мінімальна кількість предметів, форма дієслова і значення — зручно для швидкого повторення.',
                 ],
                 examples: [
                     { en: 'Both of the restaurants are excellent, so it\'s hard to choose.', uk: 'Обидва ресторани чудові, тож важко вибрати.' },
@@ -1506,6 +1512,149 @@ const grammarB2Topics = [
             { sentence: "It's ____ cold outside today, so take a coat. (quite)", answer: 'quite', hint: 'Прислівник міри перед прикметником.', group: 'mix' },
         ],
         refPage: 'adjectives-adverbs.html',
+    },
+    {
+        id: 'gerund-infinitive',
+        icon: '🪢',
+        title: 'Герундій чи інфінітив (Gerund vs Infinitive)',
+        summary: 'Деякі дієслова вимагають тільки -ing (enjoy, avoid, suggest), деякі — тільки to + V (want, decide, promise), а деякі змінюють значення залежно від форми (remember, stop, try, regret, go on).',
+        subtopics: [
+            {
+                id: 'gerund-only',
+                label: 'Verb + Gerund only',
+                rules: [
+                    'Ці дієслова приймають ТІЛЬКИ герундій (-ing), ніколи "to + V": enjoy, dislike, can\'t stand, can\'t help, consider, imagine, admit, deny, suggest, risk, mind, finish, avoid, miss, delay, postpone, give up, keep (on), resist, practise.',
+                    'Герундій тут поводиться як іменник — підмет або додаток головного дієслова: "Smoking damages your health." (підмет) / "I enjoy reading." (додаток).',
+                    'Той самий принцип діє ПІСЛЯ БУДЬ-ЯКОГО прийменника — завжди герундій, ніколи інфінітив: interested in, good/bad at, afraid of, look forward to + V-ing. "To" тут — прийменник, а не частка інфінітива (той самий трюк, що й у темі "Be used to / Get used to").',
+                ],
+                examples: [
+                    { en: 'I enjoy reading before bed.', uk: 'Мені подобається читати перед сном.' },
+                    { en: "I'm interested in learning Japanese.", uk: 'Мені цікаво вивчати японську.' },
+                    { en: 'I look forward to seeing you.', uk: 'Я з нетерпінням чекаю зустрічі з тобою.' },
+                ],
+            },
+            {
+                id: 'infinitive-only',
+                label: 'Verb + Infinitive only',
+                rules: [
+                    'Ці дієслова приймають ТІЛЬКИ інфінітив (to + V), ніколи герундій: want, decide, agree, promise, plan, hope, refuse, manage, afford, offer, pretend, learn, seem, appear, arrange, fail, threaten, expect, would like/love/prefer.',
+                    'Корисна (але не строга) підказка: ці дієслова часто дивляться "вперед" — виражають намір, рішення чи план, що ще не здійснився: decide/plan/hope/promise.',
+                ],
+                examples: [
+                    { en: 'She decided to study medicine.', uk: 'Вона вирішила вивчати медицину.' },
+                    { en: 'He refused to apologise.', uk: 'Він відмовився вибачатися.' },
+                ],
+            },
+            {
+                id: 'both-verbs',
+                label: 'Verb + either form',
+                rules: [
+                    'Begin/start/continue/intend/can\'t bear — різниці в значенні практично немає: "It started raining." = "It started to rain."',
+                    'Like/love/hate/prefer: тонка різниця в британській англійській — like + V-ing = подобається сам процес ("I like swimming"), like + to V = звична, свідома звичка ("I like to check my email every morning").',
+                    'Шість дієслів МІНЯЮТЬ ЗНАЧЕННЯ залежно від форми — зведена табличка на сторінці-довіднику зіставляє всі пари одразу: remember/forget (інфінітив = спочатку зроби, герундій = згадка про минуле), stop (інфінітив = перерва заради іншої дії, герундій = припинення дії), try (інфінітив = докласти зусиль, герундій = спробувати інший підхід), regret (інфінітив = офіційно повідомити погану новину, герундій = жалкувати про минулу дію), go on (інфінітив = перейти до нового етапу, герундій = продовжувати те саме).',
+                ],
+                examples: [
+                    { en: 'Remember to lock the door!', uk: 'Не забудь замкнути двері!' },
+                    { en: 'I remember locking the door.', uk: 'Я пам\'ятаю, як замикав двері.' },
+                    { en: 'He stopped to smoke a cigarette.', uk: 'Він зупинився, щоб покурити.' },
+                    { en: 'He stopped smoking cigarettes.', uk: 'Він кинув курити.' },
+                ],
+            },
+        ],
+        note: {
+            title: 'Схема вибору форми',
+            items: [
+                'Тільки -ing → дієслово-вступник поводиться як іменник (enjoy, avoid, suggest…) або йде після прийменника (interested in, good at…).',
+                'Тільки to + V → намір/план, що ще не здійснився (want, decide, promise…).',
+                'Обидві форми, та сама форма: begin/start/continue/intend/can\'t bear — різниці майже нема.',
+                'Обидві форми, РІЗНЕ значення: remember/forget/stop/try/regret/go on — завжди перевіряй за табличкою "big six".',
+            ],
+        },
+        exercises: [
+            { sentence: 'I really enjoy ____ (read) before bed.', answer: 'reading', hint: 'enjoy + тільки герундій.', group: 'gerund-only' },
+            { sentence: 'She suggested ____ (go) to the cinema.', answer: 'going', hint: 'suggest + тільки герундій.', group: 'gerund-only' },
+            { sentence: "I'm interested ____ (learn) Japanese.", answer: 'in learning', hint: 'прийменник "in" + герундій — ніколи інфінітив.', group: 'gerund-only' },
+            { sentence: 'He finally gave up ____ (smoke).', answer: 'smoking', hint: 'give up + тільки герундій.', group: 'gerund-only' },
+            { sentence: 'She decided ____ (study) medicine.', answer: 'to study', hint: 'decide + тільки інфінітив.', group: 'infinitive-only' },
+            { sentence: 'We agreed ____ (meet) at 7.', answer: 'to meet', hint: 'agree + тільки інфінітив.', group: 'infinitive-only' },
+            { sentence: 'He refused ____ (apologise).', answer: 'to apologise', hint: 'refuse + тільки інфінітив.', group: 'infinitive-only' },
+            { sentence: 'They managed ____ (finish) on time.', answer: 'to finish', hint: 'manage + тільки інфінітив.', group: 'infinitive-only' },
+            { sentence: 'Remember ____ (lock) the door before you leave!', answer: 'to lock', hint: 'remember + to V = спочатку зроби, не забудь.', group: 'both-verbs' },
+            { sentence: 'I remember ____ (lock) the door — I can still picture it.', answer: 'locking', hint: 'remember + V-ing = згадка про минулу дію.', group: 'both-verbs' },
+            { sentence: 'He stopped ____ (smoke) a cigarette on his way to work.', answer: 'to smoke', hint: 'stop + to V = зупинився, щоб зробити ІНШУ дію.', group: 'both-verbs' },
+            { sentence: 'He stopped ____ (smoke) cigarettes two years ago.', answer: 'smoking', hint: 'stop + V-ing = припинив звичку.', group: 'both-verbs' },
+            { sentence: 'We regret ____ (inform) you that the flight has been cancelled.', answer: 'to inform', hint: 'regret + to V = офіційне повідомлення поганої новини.', group: 'both-verbs' },
+            { sentence: "Try ____ (restart) the computer — maybe that will fix it.", answer: 'restarting', hint: 'try + V-ing = спробувати підхід (експеримент).', group: 'mix' },
+            { sentence: "I can't help ____ (laugh) when I see that photo.", answer: 'laughing', hint: "can't help + тільки герундій.", group: 'mix' },
+            { sentence: 'She pretended ____ (not/notice) me.', answer: 'not to notice', hint: 'pretend + тільки інфінітив (заперечення — not to V).', group: 'mix' },
+            { sentence: "He's good ____ (solve) problems.", answer: 'at solving', hint: 'прийменник "at" + герундій.', group: 'mix' },
+        ],
+        refPage: 'gerund-infinitive.html',
+    },
+    {
+        id: 'make-vs-do',
+        icon: '🔨',
+        title: 'Make чи Do (Make vs Do)',
+        summary: 'Make — з\'являється щось нове (рішення, помилка, прогрес); do — виконується дія чи завдання загалом (домашнє завдання, послуга, робота). Стійкі сполучення, які варто просто запам\'ятати.',
+        subtopics: [
+            {
+                id: 'make-collocations',
+                label: 'MAKE — creating/producing',
+                rules: [
+                    'MAKE вживається, коли щось СТВОРЮЄТЬСЯ або ВИНИКАЄ як результат: make a decision, make a plan, make an arrangement, make progress, make a difference, make an effort, make a mistake, make a promise, make a suggestion, make friends, make money, make noise, make a mess, make sure.',
+                    'Make часто поєднується зі словами, що описують РЕЗУЛЬТАТ розумової чи творчої дії (рішення, помилка, прогрес, план), а не буденну фізичну роботу.',
+                    'Класичний виняток: "make the bed" (застелити ліжко) — фізична буденна дія, але вживається MAKE, бо йдеться про "надання охайного вигляду".',
+                ],
+                examples: [
+                    { en: 'It took us an hour to make a decision.', uk: 'Нам знадобилась година, щоб ухвалити рішення.' },
+                    { en: "She's made real progress this year.", uk: 'Вона досягла справжнього прогресу цього року.' },
+                ],
+            },
+            {
+                id: 'do-collocations',
+                label: 'DO — performing an action/task',
+                rules: [
+                    'DO вживається для ЗАГАЛЬНИХ дій, роботи, завдань — без наголосу на кінцевому продукті: do homework, do the shopping, do the washing-up, do the ironing, do a favour, do business, do some research, do your best, do exercise, do nothing, do well/badly, do your job.',
+                    '"Do" часто означає "дія загалом", без конкретизації: "What are you doing?" / "I\'m not doing anything special."',
+                ],
+                examples: [
+                    { en: 'Can you do me a favour?', uk: 'Можеш зробити мені послугу?' },
+                    { en: 'She always does her best at work.', uk: 'Вона завжди робить усе можливе на роботі.' },
+                ],
+            },
+            {
+                id: 'make-or-do',
+                label: 'Choosing correctly',
+                rules: [
+                    'Тест: з\'являється щось НОВЕ (рішення, план, безлад)? → make. Виконується ЗАГАЛЬНА дія чи завдання (домашнє завдання, послуга, робота)? → do.',
+                    'Зведена табличка на сторінці-довіднику зіставляє найчастіші стійкі сполучення з make і do поруч, плюс таблицю типових помилок (✗/✓).',
+                ],
+                examples: [
+                    { en: 'He needs to make more of an effort and do his homework properly.', uk: 'Йому треба докласти більше зусиль і робити домашнє завдання як слід.' },
+                ],
+            },
+        ],
+        exercises: [
+            { sentence: 'It took us an hour to ____ (make) a decision.', answer: 'make', hint: 'make a decision — рішення як результат.', group: 'make-collocations' },
+            { sentence: "She's ____ (make) real progress this year.", answer: 'made', hint: 'make progress.', group: 'make-collocations' },
+            { sentence: 'Everyone ____ (make) mistakes sometimes.', answer: 'makes', hint: 'make a mistake.', group: 'make-collocations' },
+            { sentence: '____ (make) sure you lock the door before you leave.', answer: 'Make', hint: 'make sure.', group: 'make-collocations' },
+            { sentence: 'We need to ____ (make) an effort to arrive on time.', answer: 'make', hint: 'make an effort.', group: 'make-collocations' },
+            { sentence: 'Can you ____ (do) me a favour?', answer: 'do', hint: 'do a favour.', group: 'do-collocations' },
+            { sentence: 'I still need to ____ (do) my homework.', answer: 'do', hint: 'do homework.', group: 'do-collocations' },
+            { sentence: 'She always ____ (do) her best at work.', answer: 'does', hint: 'do your best.', group: 'do-collocations' },
+            { sentence: "I haven't ____ (do) the shopping yet.", answer: 'done', hint: 'do the shopping.', group: 'do-collocations' },
+            { sentence: 'What are you ____ (do) this weekend?', answer: 'doing', hint: 'загальна дія — do.', group: 'do-collocations' },
+            { sentence: 'He needs to ____ (do) more exercise.', answer: 'do', hint: 'do exercise.', group: 'make-or-do' },
+            { sentence: "Don't forget to ____ (make) your bed before school.", answer: 'make', hint: 'make the bed — класичний виняток.', group: 'make-or-do' },
+            { sentence: 'They ____ (make) a promise to visit next summer.', answer: 'made', hint: 'make a promise.', group: 'make-or-do' },
+            { sentence: "He didn't ____ (make) any effort to help.", answer: 'make', hint: 'make an effort.', group: 'make-or-do' },
+            { sentence: 'I always ____ (make) my bed in the morning.', answer: 'make', hint: 'make the bed — виняток.', group: 'mix' },
+            { sentence: "Let's ____ (do) some research before we decide.", answer: 'do', hint: 'do research.', group: 'mix' },
+            { sentence: "She's ____ (do) business with a Japanese company.", answer: 'doing', hint: 'do business.', group: 'mix' },
+            { sentence: 'We ____ (make) a mess in the kitchen.', answer: 'made', hint: 'make a mess.', group: 'mix' },
+        ],
+        refPage: 'make-vs-do.html',
     },
 ];
 
