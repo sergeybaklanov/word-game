@@ -505,7 +505,7 @@ function buildGrammarCard(topic) {
     if (topic.id) card.dataset.topicId = topic.id;
 
     const summary = document.createElement('summary');
-    summary.innerHTML = `<span class="grammar-icon">${topic.icon || '📘'}</span><span>${topic.title}</span>`;
+    summary.innerHTML = `<span class="grammar-icon">${topic.icon || '📘'}</span><span class="grammar-title-block"><span>${topic.title}</span>${topic.titleEn ? `<span class="grammar-title-en">${topic.titleEn}</span>` : ''}</span>`;
     card.appendChild(summary);
 
     const body = document.createElement('div');
@@ -699,7 +699,7 @@ function buildRoadmapContent(container) {
             node.innerHTML = `
                 <span class="roadmap-node-dot">${dot}</span>
                 <span class="roadmap-node-icon">${topic.icon || '📘'}</span>
-                <span class="roadmap-node-title">${topic.title}</span>
+                <span class="roadmap-node-title"><span class="roadmap-node-title-uk">${topic.title}</span>${topic.titleEn ? `<span class="roadmap-node-title-en">${topic.titleEn}</span>` : ''}</span>
                 ${info.total ? `<span class="roadmap-node-score">${info.correct}/${info.total}</span>` : ''}
             `;
             node.addEventListener('click', () => openGrammarTopic(id));
