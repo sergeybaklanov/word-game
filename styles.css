@@ -328,7 +328,7 @@ li.wrong {
     padding: 4px 18px;
 }
 
-.grammar-card summary {
+.grammar-card > summary {
     list-style: none;
     display: flex;
     align-items: center;
@@ -339,11 +339,11 @@ li.wrong {
     font-size: 15px;
 }
 
-.grammar-card summary::-webkit-details-marker {
+.grammar-card > summary::-webkit-details-marker {
     display: none;
 }
 
-.grammar-card summary::after {
+.grammar-card > summary::after {
     content: '⌄';
     margin-left: auto;
     color: var(--text-muted);
@@ -351,7 +351,7 @@ li.wrong {
     transition: transform 0.2s ease;
 }
 
-.grammar-card[open] summary::after {
+.grammar-card[open] > summary::after {
     transform: rotate(180deg);
 }
 
@@ -458,6 +458,87 @@ li.wrong {
     gap: 4px;
 }
 
+.grammar-subtopic {
+    margin-bottom: 18px;
+}
+
+.grammar-subtopic:last-of-type {
+    margin-bottom: 12px;
+}
+
+.grammar-subtopic-rule {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+    padding: 2px 12px;
+}
+
+.grammar-subtopic-rule summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 0;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.grammar-subtopic-rule summary::-webkit-details-marker {
+    display: none;
+}
+
+.grammar-subtopic-rule summary::after {
+    content: '▸';
+    margin-left: auto;
+    color: var(--text-muted);
+    font-size: 12px;
+    transition: transform 0.2s ease;
+}
+
+.grammar-subtopic-rule[open] summary {
+    color: var(--primary-dark);
+}
+
+.grammar-subtopic-rule[open] summary::after {
+    transform: rotate(90deg);
+}
+
+.grammar-subtopic-rule-body {
+    padding: 2px 0 12px;
+}
+
+.grammar-subtopic-rule-body .grammar-rules,
+.grammar-subtopic-rule-body .grammar-examples {
+    margin-bottom: 0;
+}
+
+.grammar-subtopic-rule-body .grammar-examples {
+    margin-top: 8px;
+}
+
+/* The subtopic's own <summary> already shows its name (e.g. "Present Simple"),
+   so hide the embedded reference section's repeated heading to avoid duplication.
+   Once rich content loads, the .b2-embed wrap REPLACES .grammar-subtopic-rule-body
+   (see renderGrammarSubtopics in script.js), becoming a direct child of
+   .grammar-subtopic-rule — so the selector must target that ancestor, not the
+   now-removed -body element. */
+.grammar-subtopic-rule > .b2-embed .section-eyebrow,
+.grammar-subtopic-rule > .b2-embed .section-title,
+.grammar-subtopic-rule > .b2-embed .section-sub {
+    display: none;
+}
+
+.grammar-mix-heading {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 4px 0 10px;
+}
+
 .grammar-practice-btn {
     border: none;
     background: var(--primary);
@@ -483,17 +564,55 @@ li.wrong {
     text-decoration: underline;
 }
 
-.grammar-full-reference-link {
-    display: block;
-    margin: -6px 0 16px;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--primary-dark);
+.grammar-reference-tile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+    margin-bottom: 16px;
     text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
-.grammar-full-reference-link:hover {
-    text-decoration: underline;
+.grammar-reference-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+}
+
+.grammar-reference-tile-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.grammar-reference-tile-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.grammar-reference-tile-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+}
+
+.grammar-reference-tile-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.grammar-reference-tile-arrow {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    flex-shrink: 0;
 }
 
 .roadmap {
