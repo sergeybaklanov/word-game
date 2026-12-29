@@ -391,7 +391,7 @@
 .b2-embed .diagram-wrap svg text.th { font-size: 12px; font-weight: 600; fill: var(--ink); }
 .b2-embed .diagram-wrap svg text.ts { font-size: 10px; fill: var(--muted); }
 
-.b2-embed .diagram-wrap svg .c-gray rect   { fill: var(--rule); stroke: var(--hint); }
+.b2-embed .diagram-wrap svg .c-gray rect, .b2-embed .diagram-wrap svg .c-gray polygon { fill: var(--rule); stroke: var(--hint); }
 .b2-embed .diagram-wrap svg .c-purple rect { fill: #f3eefc; stroke: #7c3aed; }
 .b2-embed .diagram-wrap svg .c-teal rect   { fill: #e6f7f6; stroke: #0f766e; }
 .b2-embed .diagram-wrap svg .c-amber rect  { fill: #fef9ec; stroke: var(--warn); }
