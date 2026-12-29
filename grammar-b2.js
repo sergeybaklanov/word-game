@@ -45,6 +45,7 @@ const grammarB2Topics = [
         id: 'future-plans',
         icon: '🗓️',
         title: 'Майбутні плани й домовленості',
+        titleEn: 'Future Plans',
         summary: 'Коли саме казати will, going to, Present Continuous чи Present Simple для майбутнього — і додаткові конструкції be about to / be due to / be likely to.',
         subtopics: [
             {
@@ -114,6 +115,7 @@ const grammarB2Topics = [
         id: 'future-tenses',
         icon: '🔮',
         title: 'Майбутні часи',
+        titleEn: 'Future Tenses',
         summary: 'Future Simple (will), be going to, Future Continuous і Future Perfect — форми та коли саме кожен вживати.',
         subtopics: [
             {
@@ -193,6 +195,7 @@ const grammarB2Topics = [
         id: 'get-phrases',
         icon: '🧩',
         title: 'Фрази з GET',
+        titleEn: 'GET Phrases',
         summary: 'GET — одне з найуживаніших дієслів: базові значення, фразові дієслова, GET + прикметник (зміна стану), каузативний GET і get-passive.',
         subtopics: [
             {
@@ -246,6 +249,7 @@ const grammarB2Topics = [
         id: 'giving-advice',
         icon: '💬',
         title: 'Поради: давати й реагувати',
+        titleEn: 'Giving & Reacting to Advice',
         summary: 'Функціональна мова для порад — від м\'якої пропозиції до прямого застереження — і як на пораду реагувати: погодитись, засумніватися чи попросити уточнення.',
         subtopics: [
             {
@@ -313,6 +317,7 @@ const grammarB2Topics = [
         id: 'infinitive-forms',
         icon: '🎯',
         title: 'Форми інфінітива',
+        titleEn: 'Infinitives',
         summary: 'Шість форм інфінітива з часткою to — simple, continuous, perfect, perfect continuous та їхні пасивні варіанти — показують час і стан дії відносно головного дієслова.',
         subtopics: [
             {
@@ -376,6 +381,7 @@ const grammarB2Topics = [
         id: 'passive-voice',
         icon: '🎭',
         title: 'Пасивний стан',
+        titleEn: 'Passive Voice',
         summary: 'Формула be + V3 у всіх часах, коли вживати пасив, різниця by/with, пасив із двома додатками, обмеження для неперехідних дієслів.',
         subtopics: [
             {
@@ -420,6 +426,7 @@ const grammarB2Topics = [
         id: 'past-habits',
         icon: '⏳',
         title: 'Минулі звички та плани',
+        titleEn: 'Past Habits & Plans',
         summary: 'used to, would, was going to, was supposed to, was meant to — різні способи говорити про минулі звички та нездійснені наміри.',
         subtopics: [
             {
@@ -520,6 +527,7 @@ const grammarB2Topics = [
         id: 'comparing',
         icon: '⚖️',
         title: 'Порівняння',
+        titleEn: 'Comparing',
         summary: 'Форми компаративу й суперлативу, ключові B2-структури порівняння: as…as, the more…the better, модифікатори, like vs as.',
         subtopics: [
             {
@@ -565,6 +573,7 @@ const grammarB2Topics = [
         id: 'past-tenses',
         icon: '⏳',
         title: 'Минулі часи',
+        titleEn: 'Past Tenses',
         summary: 'Past Simple, Continuous, Perfect і Perfect Continuous — як вибрати правильний минулий час залежно від того, що сталося раніше, а що тривало.',
         subtopics: [
             {
@@ -647,6 +656,7 @@ const grammarB2Topics = [
         id: 'present-tenses',
         icon: '🕐',
         title: 'Теперішні часи',
+        titleEn: 'Present Tenses',
         summary: 'Present Simple, Continuous, Perfect і Perfect Continuous — факти й звички проти дій зараз, і як відрізнити "є результат" від "триває досі".',
         subtopics: [
             {
@@ -728,6 +738,7 @@ const grammarB2Topics = [
         id: 'reported-speech',
         icon: '🗣️',
         title: 'Непряма мова',
+        titleEn: 'Reported Speech',
         summary: 'Коли переповідаєте чиїсь слова, часи й деякі слова "зсуваються" на крок назад — це називається backshift.',
         subtopics: [
             {
@@ -772,6 +783,7 @@ const grammarB2Topics = [
         id: 'stative-verbs',
         icon: '🧘',
         title: 'Дієслова стану',
+        titleEn: 'Stative Verbs',
         summary: 'Деякі дієслова описують стан, а не дію, що триває — тому їх зазвичай не вживають у формі -ing.',
         subtopics: [
             {
@@ -779,7 +791,7 @@ const grammarB2Topics = [
                 label: 'Stative Verbs',
                 rules: [
                     'Stative verbs описують стан, а не дію, що триває — тому зазвичай не вживаються в Continuous (-ing).',
-                    'Групи: ментальні стани (know, believe, understand, remember), емоції/бажання (love, hate, want, prefer), відчуття (see, hear, seem, appear), володіння (have, own, belong, contain), інші стани (be, need, cost, matter).',
+                    'Групи: ментальні стани (know, believe, understand, remember), емоції/бажання (love, hate, want, prefer, need), відчуття (see, hear, seem, appear), володіння (have, own, belong, contain), інші стани (be, exist, cost, matter).',
                     'Деякі дієслова мають подвійне значення: у стані — без -ing, у дії — можна -ing (think, taste, have, be, look, weigh).',
                     'Тест: чи можна фізично спостерігати цю дію з боку? Якщо ні — це, ймовірно, stative verb.',
                     'think (вважати, стан) ≠ be thinking (розмірковувати, процес); have (мати, стан) ≠ be having (їсти/робити, дія).',
@@ -815,6 +827,7 @@ const grammarB2Topics = [
         id: 'tense-contrasts',
         icon: '🧭',
         title: 'Контрасти часів',
+        titleEn: 'Tense Contrasts',
         summary: '4 пари часів, які найчастіше плутають на рівні B2, плюс золоте правило для підрядних речень часу.',
         subtopics: [
             {
@@ -873,6 +886,7 @@ const grammarB2Topics = [
         id: 'wishes-regrets',
         icon: '🌠',
         title: 'Побажання та жаль',
+        titleEn: 'Wishes & Regrets',
         summary: 'wish, if only, it\'s time, would rather — як грамотно висловити бажання, жаль про минуле чи роздратування чиєюсь поведінкою.',
         subtopics: [
             {
@@ -927,6 +941,7 @@ const grammarB2Topics = [
         id: 'modal-verbs',
         icon: '🧭',
         title: 'Модальні дієслова',
+        titleEn: 'Modal Verbs',
         summary: 'Здатність, дозвіл, обов\'язок, порада і можливість — а також must have / should have для висновків і критики про минуле.',
         subtopics: [
             {
@@ -1086,6 +1101,7 @@ const grammarB2Topics = [
         id: 'articles',
         icon: '🔖',
         title: 'Артиклі',
+        titleEn: 'Articles',
         summary: 'A/an, the та нульовий артикль — перше й повторне згадування, загальні твердження, географічні назви, найвищий ступінь, національності.',
         subtopics: [
             {
@@ -1335,6 +1351,7 @@ const grammarB2Topics = [
         id: 'prepositions',
         icon: '📍',
         title: 'Прийменники часу, місця і руху',
+        titleEn: 'Prepositions of Time, Place & Movement',
         summary: 'At/on/in, for/since/during/by/until, between/among, into/onto/through/across — найпоширеніші пастки B2.',
         subtopics: [
             {
@@ -1416,6 +1433,7 @@ const grammarB2Topics = [
         id: 'adjectives-adverbs',
         icon: '🎨',
         title: 'Прикметники та прислівники',
+        titleEn: 'Adjectives & Adverbs',
         summary: 'Формування прислівників, дієслова зв\'язки + прикметник, пастка -ed/-ing, позиція прислівників у реченні.',
         subtopics: [
             {

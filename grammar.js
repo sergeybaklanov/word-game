@@ -3,6 +3,7 @@ const grammarTopics = [
         id: 'howToLearn',
         icon: '🧠',
         title: 'Як ефективно запам’ятовувати слова',
+        titleEn: 'How to Memorize Words Effectively',
         summary: 'Ця гра побудована на методах, які наука визнає найефективнішими для довготривалого запам’ятовування.',
         rules: [
             'Інтервальне повторення (spaced repetition): слова, які ви плутаєте, з’являються частіше; вивчені — рідше. Саме тому «Залишилось» у практиці не обов’язково зменшується до нуля — це список слів, які варто повторити зараз.',
@@ -16,6 +17,7 @@ const grammarTopics = [
         id: 'infinitives',
         icon: '🎯',
         title: 'Інфінітив з «to»',
+        titleEn: "Infinitive with 'to'",
         category: 'infinitives',
         summary: 'Багато дієслів вимагають після себе інфінітив з часткою to (to + базова форма дієслова), а не герундій.',
         rules: [
@@ -45,6 +47,7 @@ const grammarTopics = [
         id: 'gerund',
         icon: '🔁',
         title: 'Герундій (-ing форма)',
+        titleEn: 'Gerund (-ing form)',
         category: 'gerund',
         summary: 'Деякі дієслова та всі прийменники вимагають після себе герундій — форму на -ing, яка виконує роль іменника.',
         rules: [
@@ -108,6 +111,7 @@ const grammarTopics = [
         id: 'words',
         icon: '📚',
         title: 'Загальна лексика',
+        titleEn: 'General Vocabulary',
         category: 'words',
         summary: 'Слова та вирази без окремого граматичного правила — вивчайте їх у контексті речення, це найкраще закріплює значення.',
         rules: [
