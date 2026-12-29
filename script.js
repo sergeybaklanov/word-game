@@ -12,7 +12,7 @@ const GRAMMAR_ROADMAP = [
     { stage: 'Часи', topicIds: ['present-tenses', 'past-tenses', 'future-tenses', 'stative-verbs', 'tense-contrasts'] },
     { stage: 'Структури', topicIds: ['conditionals', 'reported-speech', 'passive-voice', 'modal-verbs', 'causative', 'participle-clauses'] },
     { stage: 'Нюанси значення', topicIds: ['past-habits', 'be-get-used-to', 'wishes-regrets', 'future-plans'] },
-    { stage: 'Лексична граматика', topicIds: ['comparing', 'get-phrases', 'giving-advice', 'infinitive-forms', 'articles', 'countable-uncountable', 'quantifiers', 'each-every-both', 'prepositions', 'adjectives-adverbs'] },
+    { stage: 'Лексична граматика', topicIds: ['comparing', 'get-phrases', 'giving-advice', 'infinitive-forms', 'gerund-infinitive', 'make-vs-do', 'articles', 'countable-uncountable', 'quantifiers', 'each-every-both', 'prepositions', 'adjectives-adverbs'] },
 ];
 const CATEGORY_ORDER = ['mixed', ...Object.keys(vocabulary)];
 const categoryChipLabels = { mixed: 'Змішано (усі теми)', ...categoryLabels };
@@ -33,6 +33,7 @@ const statusEl = document.getElementById('status');
 const streakCountEl = document.getElementById('streakCount');
 const themeToggleEl = document.getElementById('themeToggle');
 const grammarListEl = document.getElementById('grammarList');
+const grammarSearchInputEl = document.getElementById('grammarSearchInput');
 const progressListEl = document.getElementById('progressList');
 const planListEl = document.getElementById('planList');
 
@@ -176,6 +177,13 @@ function switchTab(name) {
 function wireTabs() {
     document.querySelectorAll('.tab').forEach(tab => {
         tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+    });
+}
+
+function wireGrammarSearch() {
+    if (!grammarSearchInputEl) return;
+    grammarSearchInputEl.addEventListener('input', () => {
+        filterGrammarList(grammarSearchInputEl.value);
     });
 }
 
@@ -503,6 +511,7 @@ function buildGrammarCard(topic) {
     const card = document.createElement('details');
     card.className = 'grammar-card';
     if (topic.id) card.dataset.topicId = topic.id;
+    card.dataset.searchText = `${topic.title} ${topic.titleEn || ''}`.toLowerCase();
 
     const summary = document.createElement('summary');
     summary.innerHTML = `<span class="grammar-icon">${topic.icon || '📘'}</span><span class="grammar-title-block"><span>${topic.title}</span>${topic.titleEn ? `<span class="grammar-title-en">${topic.titleEn}</span>` : ''}</span>`;
@@ -758,6 +767,46 @@ function renderGrammar() {
             if (topic) grammarListEl.appendChild(buildGrammarCard(topic));
         });
     });
+
+    filterGrammarList(grammarSearchInputEl ? grammarSearchInputEl.value : '');
+}
+
+function filterGrammarList(query) {
+    const q = query.trim().toLowerCase();
+    const children = Array.from(grammarListEl.children);
+
+    if (!q) {
+        children.forEach(el => { el.style.display = ''; });
+        return;
+    }
+
+    children.forEach(el => {
+        if (el.classList.contains('grammar-reference-tile') || el.id === 'grammarRoadmap') {
+            el.style.display = 'none';
+        }
+    });
+
+    const navigable = children.filter(el =>
+        el.classList.contains('grammar-group-heading') || el.classList.contains('grammar-card')
+    );
+
+    navigable.forEach(el => {
+        if (el.classList.contains('grammar-card')) {
+            const matches = (el.dataset.searchText || '').includes(q);
+            el.style.display = matches ? '' : 'none';
+        }
+    });
+
+    navigable.forEach((el, index) => {
+        if (!el.classList.contains('grammar-group-heading')) return;
+        let anyVisible = false;
+        for (let j = index + 1; j < navigable.length; j++) {
+            const next = navigable[j];
+            if (next.classList.contains('grammar-group-heading')) break;
+            if (next.style.display !== 'none') { anyVisible = true; break; }
+        }
+        el.style.display = anyVisible ? '' : 'none';
+    });
 }
 
 function pluralDays(n) {
@@ -909,6 +958,7 @@ function initComponents() {
     renderCategoryChips();
     wireModeToggle();
     wireTabs();
+    wireGrammarSearch();
     renderGrammar();
     loadWords();
 }

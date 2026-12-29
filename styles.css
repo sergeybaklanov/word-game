@@ -355,6 +355,31 @@ li.wrong {
     transform: rotate(180deg);
 }
 
+.grammar-search-wrap {
+    margin-bottom: 14px;
+}
+
+.grammar-search-input {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.grammar-search-input::placeholder {
+    color: var(--text-muted);
+}
+
+.grammar-search-input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
 .grammar-icon {
     font-size: 20px;
 }

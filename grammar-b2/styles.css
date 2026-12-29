@@ -565,6 +565,31 @@ main {
   height: auto;
 }
 
+/* Flow-diagram node groups (e.g. the future-plans decision tree) */
+.diagram-wrap svg text.th { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.diagram-wrap svg text.ts { font-size: 10px; fill: var(--muted); }
+
+.diagram-wrap svg .c-gray rect   { fill: var(--rule); stroke: var(--hint); }
+.diagram-wrap svg .c-purple rect { fill: #f3eefc; stroke: #7c3aed; }
+.diagram-wrap svg .c-teal rect   { fill: #e6f7f6; stroke: #0f766e; }
+.diagram-wrap svg .c-amber rect  { fill: #fef9ec; stroke: var(--warn); }
+.diagram-wrap svg .c-blue rect   { fill: #eaf4fb; stroke: var(--accent2); }
+.diagram-wrap svg .c-green rect  { fill: #edfaf3; stroke: var(--accent3); }
+.diagram-wrap svg .c-coral rect  { fill: #fbe9e0; stroke: var(--accent); }
+.diagram-wrap svg .c-pink rect   { fill: #fdeef3; stroke: #be185d; }
+.diagram-wrap svg .c-red rect    { fill: #fdecea; stroke: #b91c1c; }
+
+@media (prefers-color-scheme: dark) {
+  .diagram-wrap svg .c-purple rect { fill: #241f33; }
+  .diagram-wrap svg .c-teal rect   { fill: #14282a; }
+  .diagram-wrap svg .c-amber rect  { fill: #332c14; }
+  .diagram-wrap svg .c-blue rect   { fill: #16222c; }
+  .diagram-wrap svg .c-green rect  { fill: #16261f; }
+  .diagram-wrap svg .c-coral rect  { fill: #2e1d15; }
+  .diagram-wrap svg .c-pink rect   { fill: #2e1626; }
+  .diagram-wrap svg .c-red rect    { fill: #331616; }
+}
+
 /* ═══════════════════════════════════════════
    CONDITIONAL TABLE
    ═══════════════════════════════════════════ */
