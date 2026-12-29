@@ -11,7 +11,7 @@ const GRAMMAR_PROGRESS_KEY = 'wordGameGrammarProgress.v1';
 const GRAMMAR_ROADMAP = [
     { stage: 'Часи', topicIds: ['present-tenses', 'past-tenses', 'future-tenses', 'stative-verbs', 'tense-contrasts'] },
     { stage: 'Структури', topicIds: ['conditionals', 'reported-speech', 'passive-voice', 'modal-verbs', 'causative', 'participle-clauses'] },
-    { stage: 'Нюанси значення', topicIds: ['past-habits', 'wishes-regrets', 'future-plans'] },
+    { stage: 'Нюанси значення', topicIds: ['past-habits', 'be-get-used-to', 'wishes-regrets', 'future-plans'] },
     { stage: 'Лексична граматика', topicIds: ['comparing', 'get-phrases', 'giving-advice', 'infinitive-forms', 'articles', 'countable-uncountable', 'quantifiers', 'each-every-both', 'prepositions', 'adjectives-adverbs'] },
 ];
 const CATEGORY_ORDER = ['mixed', ...Object.keys(vocabulary)];
@@ -247,7 +247,9 @@ function checkExercise(item, input, feedback, answer, topicId, index) {
     return correct;
 }
 
-function buildExerciseBlock(exercises, topicId) {
+function buildExerciseBlock(exercises, topicId, indices) {
+    const realIndices = indices || exercises.map((_, i) => i);
+
     const wrap = document.createElement('div');
     wrap.className = 'exercise-block';
 
@@ -284,7 +286,7 @@ function buildExerciseBlock(exercises, topicId) {
         feedback.className = 'exercise-feedback';
         item.appendChild(feedback);
 
-        const runCheck = () => checkExercise(item, input, feedback, ex.answer, topicId, index);
+        const runCheck = () => checkExercise(item, input, feedback, ex.answer, topicId, realIndices[index]);
         input.addEventListener('keydown', e => {
             if (e.key === 'Enter') runCheck();
         });
@@ -316,6 +318,187 @@ function buildExerciseBlock(exercises, topicId) {
     return wrap;
 }
 
+// Given some <section> elements (already parsed via DOMParser, e.g. from a
+// grammar-b2/*.html reference page) and the owning grammar topic, build a
+// namespaced + reference-rewritten .b2-embed wrapper ready to inject into
+// the app's grammar accordion. Namespacing every id in the cloned subtree
+// (section anchors, SVG marker/defs ids, etc.) means simultaneously-open
+// cards never collide, and all same-subtree references to those ids are
+// rewritten accordingly; cross-page links are rewritten to point back at
+// grammar-b2/ and open in a new tab.
+function buildRichEmbedWrap(sections, topic, namespace) {
+    const wrap = document.createElement('div');
+    wrap.className = 'b2-embed';
+    sections.forEach(section => {
+        wrap.appendChild(document.importNode(section, true));
+    });
+
+    const idMap = new Map();
+    wrap.querySelectorAll('[id]').forEach(el => {
+        const oldId = el.getAttribute('id');
+        const newId = `${namespace || topic.id}-${oldId}`;
+        idMap.set(oldId, newId);
+        el.setAttribute('id', newId);
+    });
+
+    if (idMap.size) {
+        const urlRefAttrs = ['fill', 'stroke', 'marker-start', 'marker-end', 'marker-mid', 'clip-path', 'mask'];
+        const hrefRefAttrs = ['href', 'xlink:href'];
+        const rewriteUrlRef = (value) => value.replace(/url\(\s*(['"]?)#([^'")\s]+)\1\s*\)/g, (match, quote, id) => {
+            return idMap.has(id) ? `url(${quote}#${idMap.get(id)}${quote})` : match;
+        });
+
+        wrap.querySelectorAll('*').forEach(el => {
+            urlRefAttrs.forEach(attr => {
+                const val = el.getAttribute(attr);
+                if (val && val.includes('url(')) {
+                    el.setAttribute(attr, rewriteUrlRef(val));
+                }
+            });
+
+            const styleVal = el.getAttribute('style');
+            if (styleVal && styleVal.includes('url(')) {
+                el.setAttribute('style', rewriteUrlRef(styleVal));
+            }
+
+            hrefRefAttrs.forEach(attr => {
+                const val = el.getAttribute(attr);
+                if (val && val.startsWith('#')) {
+                    const id = val.slice(1);
+                    if (idMap.has(id)) {
+                        el.setAttribute(attr, `#${idMap.get(id)}`);
+                    }
+                }
+            });
+        });
+    }
+
+    wrap.querySelectorAll('a[href]').forEach(a => {
+        const href = a.getAttribute('href');
+        if (!href.startsWith('http') && !href.startsWith('#') && !href.startsWith('/') && !href.startsWith('mailto:')) {
+            a.setAttribute('href', `grammar-b2/${href}`);
+        }
+        a.target = '_blank';
+        a.rel = 'noopener';
+    });
+
+    return wrap;
+}
+
+// Renders a topic's subtopics (e.g. present-tenses -> Present Simple /
+// Continuous / Perfect / Perfect Continuous) interleaved with their own
+// practice exercises, followed by a final "mix" exercise block for
+// reinforcement. Each subtopic's explanation starts collapsed; its rich
+// (b2-embed) content is fetched lazily on first expand, sharing a single
+// fetch of the ref page across all subtopics of this card.
+function renderGrammarSubtopics(body, topic) {
+    let pageSectionsPromise = null;
+    function getPageSections() {
+        if (!pageSectionsPromise) {
+            pageSectionsPromise = fetch(`grammar-b2/${topic.refPage}`)
+                .then(res => {
+                    if (!res.ok) throw new Error('Failed to fetch reference page');
+                    return res.text();
+                })
+                .then(html => {
+                    const doc = new DOMParser().parseFromString(html, 'text/html');
+                    const map = new Map();
+                    doc.querySelectorAll('main section.section').forEach(s => map.set(s.id, s));
+                    return map;
+                })
+                .catch(err => {
+                    pageSectionsPromise = null; // allow retry on next call
+                    throw err;
+                });
+        }
+        return pageSectionsPromise;
+    }
+
+    const exercises = topic.exercises || [];
+
+    topic.subtopics.forEach(subtopic => {
+        const subWrap = document.createElement('div');
+        subWrap.className = 'grammar-subtopic';
+
+        const subDetails = document.createElement('details');
+        subDetails.className = 'grammar-subtopic-rule';
+
+        const subSummary = document.createElement('summary');
+        subSummary.textContent = subtopic.label;
+        subDetails.appendChild(subSummary);
+
+        let subBody = document.createElement('div');
+        subBody.className = 'grammar-subtopic-rule-body';
+
+        if (subtopic.rules?.length) {
+            const subUl = document.createElement('ul');
+            subUl.className = 'grammar-rules';
+            subtopic.rules.forEach(rule => {
+                const li = document.createElement('li');
+                li.textContent = rule;
+                subUl.appendChild(li);
+            });
+            subBody.appendChild(subUl);
+        }
+
+        if (subtopic.examples?.length) {
+            const subExWrap = document.createElement('div');
+            subExWrap.className = 'grammar-examples';
+            subtopic.examples.forEach(ex => {
+                const exEl = document.createElement('div');
+                exEl.className = 'grammar-example';
+                exEl.innerHTML = `<span class="ex-en">${ex.en}</span><span class="ex-uk">${ex.uk}</span>`;
+                subExWrap.appendChild(exEl);
+            });
+            subBody.appendChild(subExWrap);
+        }
+
+        subDetails.appendChild(subBody);
+
+        subDetails.addEventListener('toggle', () => {
+            if (!topic.refPage || !subDetails.open || subDetails.dataset.richLoaded || subDetails.dataset.richLoading) return;
+            subDetails.dataset.richLoading = 'true';
+            getPageSections()
+                .then(map => {
+                    const section = map.get(subtopic.id);
+                    if (!section) throw new Error('Section not found for subtopic');
+                    const wrap = buildRichEmbedWrap([section], topic, `${topic.id}-${subtopic.id}`);
+                    subBody.replaceWith(wrap);
+                    subBody = wrap;
+                    subDetails.dataset.richLoaded = 'true';
+                    delete subDetails.dataset.richLoading;
+                })
+                .catch(() => {
+                    // Network error, 404, missing section id, etc — keep the plain
+                    // fallback content and allow a retry next time this subtopic opens.
+                    delete subDetails.dataset.richLoading;
+                });
+        });
+
+        subWrap.appendChild(subDetails);
+
+        const matches = exercises
+            .map((ex, i) => ({ ex, i }))
+            .filter(pair => pair.ex.group === subtopic.id);
+        if (matches.length) {
+            subWrap.appendChild(buildExerciseBlock(matches.map(pair => pair.ex), topic.id, matches.map(pair => pair.i)));
+        }
+
+        body.appendChild(subWrap);
+    });
+
+    const mixMatches = exercises
+        .map((ex, i) => ({ ex, i }))
+        .filter(pair => pair.ex.group === 'mix');
+    if (mixMatches.length) {
+        const mixHeading = document.createElement('div');
+        mixHeading.className = 'grammar-mix-heading';
+        mixHeading.textContent = '🔀 Мікс — закріплення';
+        body.appendChild(mixHeading);
+        body.appendChild(buildExerciseBlock(mixMatches.map(pair => pair.ex), topic.id, mixMatches.map(pair => pair.i)));
+    }
+}
+
 function buildGrammarCard(topic) {
     const card = document.createElement('details');
     card.className = 'grammar-card';
@@ -333,7 +516,10 @@ function buildGrammarCard(topic) {
     p.textContent = topic.summary;
     body.appendChild(p);
 
-    if (topic.rules?.length) {
+    let rulesEl = null;
+    if (topic.subtopics?.length) {
+        renderGrammarSubtopics(body, topic);
+    } else if (topic.rules?.length) {
         const ul = document.createElement('ul');
         ul.className = 'grammar-rules';
         topic.rules.forEach(rule => {
@@ -342,6 +528,7 @@ function buildGrammarCard(topic) {
             ul.appendChild(li);
         });
         body.appendChild(ul);
+        rulesEl = ul;
     }
 
     if (topic.groups?.length) {
@@ -356,7 +543,7 @@ function buildGrammarCard(topic) {
         body.appendChild(grid);
     }
 
-    if (topic.examples?.length) {
+    if (!topic.subtopics?.length && topic.examples?.length) {
         const exWrap = document.createElement('div');
         exWrap.className = 'grammar-examples';
         topic.examples.forEach(ex => {
@@ -384,7 +571,7 @@ function buildGrammarCard(topic) {
         body.appendChild(note);
     }
 
-    if (topic.exercises?.length) {
+    if (!topic.subtopics?.length && topic.exercises?.length) {
         body.appendChild(buildExerciseBlock(topic.exercises, topic.id));
     }
 
@@ -410,6 +597,36 @@ function buildGrammarCard(topic) {
         link.rel = 'noopener';
         link.textContent = 'Докладніше: формули й таймлайни →';
         body.appendChild(link);
+    }
+
+    if (topic.refPage && rulesEl) {
+        card.addEventListener('toggle', () => {
+            if (!card.open || card.dataset.richLoaded || card.dataset.richLoading) return;
+            card.dataset.richLoading = 'true';
+            fetch(`grammar-b2/${topic.refPage}`)
+                .then(res => {
+                    if (!res.ok) throw new Error('Failed to fetch reference page');
+                    return res.text();
+                })
+                .then(html => {
+                    const doc = new DOMParser().parseFromString(html, 'text/html');
+                    const sections = doc.querySelectorAll('main section.section');
+                    if (!sections.length) {
+                        delete card.dataset.richLoading;
+                        return;
+                    }
+
+                    const wrap = buildRichEmbedWrap(sections, topic);
+                    rulesEl.replaceWith(wrap);
+                    card.dataset.richLoaded = 'true';
+                    delete card.dataset.richLoading;
+                })
+                .catch(() => {
+                    // Network error, 404, file:// etc — keep the plain fallback list,
+                    // and allow a retry on the next time the card is opened.
+                    delete card.dataset.richLoading;
+                });
+        });
     }
 
     card.appendChild(body);
@@ -513,13 +730,20 @@ function renderGrammar() {
     grammarTopics.forEach(topic => grammarListEl.appendChild(buildGrammarCard(topic)));
 
     addGroupHeading('Граматика B2');
-    const fullReferenceLink = document.createElement('a');
-    fullReferenceLink.className = 'grammar-full-reference-link';
-    fullReferenceLink.href = 'grammar-b2/index.html';
-    fullReferenceLink.target = '_blank';
-    fullReferenceLink.rel = 'noopener';
-    fullReferenceLink.textContent = '📖 Повний довідник з усіх тем B2 →';
-    grammarListEl.appendChild(fullReferenceLink);
+    const fullReferenceTile = document.createElement('a');
+    fullReferenceTile.className = 'grammar-reference-tile';
+    fullReferenceTile.href = 'grammar-b2/index.html';
+    fullReferenceTile.target = '_blank';
+    fullReferenceTile.rel = 'noopener';
+    fullReferenceTile.innerHTML = `
+        <span class="grammar-reference-tile-icon">📖</span>
+        <span class="grammar-reference-tile-text">
+            <span class="grammar-reference-tile-title">English Grammar — Complete Reference</span>
+            <span class="grammar-reference-tile-desc">Повний довідник з усіх тем B2, окрема сторінка</span>
+        </span>
+        <span class="grammar-reference-tile-arrow">→</span>
+    `;
+    grammarListEl.appendChild(fullReferenceTile);
 
     const roadmap = document.createElement('div');
     roadmap.className = 'roadmap';
@@ -527,7 +751,13 @@ function renderGrammar() {
     grammarListEl.appendChild(roadmap);
     buildRoadmapContent(roadmap);
 
-    grammarB2Topics.forEach(topic => grammarListEl.appendChild(buildGrammarCard(topic)));
+    GRAMMAR_ROADMAP.forEach(({ stage, topicIds }) => {
+        addGroupHeading(stage);
+        topicIds.forEach(topicId => {
+            const topic = grammarB2Topics.find(t => t.id === topicId);
+            if (topic) grammarListEl.appendChild(buildGrammarCard(topic));
+        });
+    });
 }
 
 function pluralDays(n) {
@@ -608,7 +838,7 @@ function renderPlan() {
     const summary = document.createElement('div');
     summary.className = 'plan-summary';
     summary.innerHTML = `
-        <div class="plan-summary-title">План на 15 днів</div>
+        <div class="plan-summary-title">План на ${studyPlan.length} днів</div>
         <div class="progress-bar"><div class="progress-bar-fill" style="width:${percent}%"></div></div>
         <div class="plan-summary-meta">${doneCount} / ${studyPlan.length} днів виконано</div>
     `;

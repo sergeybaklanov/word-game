@@ -142,6 +142,103 @@ const studyPlan = [
             { type: 'tab', target: 'progress', label: '📊 Підсумковий прогрес' },
         ],
     },
+    {
+        day: 16,
+        title: 'Модальні дієслова',
+        focus: 'Можливість, дозвіл, обов’язок, порада + must/should have для минулого',
+        tasks: [
+            { type: 'grammar', topicId: 'modal-verbs', label: '📘 Граматика: Модальні дієслова' },
+            { type: 'practice', categoryKey: 'words', label: '🎯 Практика: Загальна лексика' },
+        ],
+    },
+    {
+        day: 17,
+        title: 'Каузативна конструкція та дієприкметники',
+        focus: 'have/get something done + -ing/-ed/having V3 речення-скорочення',
+        tasks: [
+            { type: 'grammar', topicId: 'causative', label: '📘 Граматика: Каузативна конструкція (have/get done)' },
+            { type: 'grammar', topicId: 'participle-clauses', label: '📘 Граматика: Дієприкметникові конструкції' },
+            { type: 'practice', categoryKey: 'words', label: '🎯 Практика: Загальна лексика' },
+        ],
+    },
+    {
+        day: 18,
+        title: 'Поради та звичні стани',
+        focus: 'Давати й реагувати на поради + be used to / get used to / will для характерних звичок',
+        tasks: [
+            { type: 'grammar', topicId: 'giving-advice', label: '📘 Граматика: Поради — давати й реагувати' },
+            { type: 'grammar', topicId: 'be-get-used-to', label: '📘 Граматика: Be used to / Get used to' },
+            { type: 'practice', categoryKey: 'mixed', label: '🎯 Змішана практика (усі категорії)' },
+        ],
+    },
+    {
+        day: 19,
+        title: 'День повторення №3',
+        focus: 'Закріплюємо модальні дієслова та каузатив — найскладніші теми цього блоку',
+        tasks: [
+            { type: 'practice', categoryKey: 'mixed', label: '🎯 Змішана практика (усі категорії)' },
+            { type: 'grammar', topicId: 'modal-verbs', label: '📘 Повторити: Модальні дієслова' },
+            { type: 'tab', target: 'progress', label: '📊 Перевірити прогрес' },
+        ],
+    },
+    {
+        day: 20,
+        title: 'Форми інфінітива та артиклі',
+        focus: 'Усі 6 форм інфінітива + a/an, the, або відсутність артикля',
+        tasks: [
+            { type: 'grammar', topicId: 'infinitive-forms', label: '📘 Граматика: Форми інфінітива' },
+            { type: 'grammar', topicId: 'articles', label: '📘 Граматика: Артиклі' },
+            { type: 'practice', categoryKey: 'infinitives', label: '🎯 Практика: Інфінітив (to + V)' },
+        ],
+    },
+    {
+        day: 21,
+        title: 'Злічувані іменники та квантифікатори',
+        focus: 'Незлічувані пастки (advice, information) + few/little/most/some/any',
+        tasks: [
+            { type: 'grammar', topicId: 'countable-uncountable', label: '📘 Граматика: Злічувані й незлічувані іменники' },
+            { type: 'grammar', topicId: 'quantifiers', label: '📘 Граматика: Квантифікатори та партитиви' },
+            { type: 'practice', categoryKey: 'words', label: '🎯 Практика: Загальна лексика' },
+        ],
+    },
+    {
+        day: 22,
+        title: 'Each, Every, Both та прийменники',
+        focus: 'Each/every/both/either/neither/none + прийменники часу, місця й руху',
+        tasks: [
+            { type: 'grammar', topicId: 'each-every-both', label: '📘 Граматика: Each, Every, Both, Either, Neither, None' },
+            { type: 'grammar', topicId: 'prepositions', label: '📘 Граматика: Прийменники часу, місця й руху' },
+            { type: 'practice', categoryKey: 'words', label: '🎯 Практика: Загальна лексика' },
+        ],
+    },
+    {
+        day: 23,
+        title: 'Прикметники та прислівники',
+        focus: 'Утворення, дієслова зв’язки, пастка -ed/-ing, місце прислівника в реченні',
+        tasks: [
+            { type: 'grammar', topicId: 'adjectives-adverbs', label: '📘 Граматика: Прикметники та прислівники' },
+            { type: 'practice', categoryKey: 'mixed', label: '🎯 Змішана практика (усі категорії)' },
+        ],
+    },
+    {
+        day: 24,
+        title: 'День повторення №4',
+        focus: 'Закріплюємо лексичну граматику — артиклі, квантифікатори, прийменники',
+        tasks: [
+            { type: 'practice', categoryKey: 'mixed', label: '🎯 Змішана практика (усі категорії)' },
+            { type: 'grammar', topicId: 'prepositions', label: '📘 Повторити: Прийменники часу, місця й руху' },
+            { type: 'tab', target: 'progress', label: '📊 Перевірити прогрес' },
+        ],
+    },
+    {
+        day: 25,
+        title: 'Фінал частини 2',
+        focus: 'Підсумкова змішана практика по всіх 25 темах граматики B2',
+        tasks: [
+            { type: 'practice', categoryKey: 'mixed', label: '🎯 Фінальна змішана практика' },
+            { type: 'tab', target: 'progress', label: '📊 Підсумковий прогрес' },
+        ],
+    },
 ];
 
 export default studyPlan;

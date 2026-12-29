@@ -1,0 +1,476 @@
+/* ═══════════════════════════════════════════
+   B2 English Grammar — Embedded Component Styles
+   A scoped subset of styles.css's component system,
+   for injecting rich reference content into the main
+   WordUp app's grammar accordion (see script.js's
+   buildGrammarCard / loadRichReference).
+   Everything lives under .b2-embed so it never leaks
+   into the rest of the app, and dark mode follows the
+   app's own [data-theme="dark"] toggle, not the OS
+   prefers-color-scheme (unlike the standalone
+   grammar-b2/*.html reference pages).
+   ═══════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+.b2-embed {
+  --ink:     #1c1a16;
+  --paper:   #faf8f3;
+  --card:    #ffffff;
+  --rule:    #e8e3d8;
+  --muted:   #7a7060;
+  --hint:    #a89e8c;
+  --accent:  #c2622a;
+  --accent2: #2a6ec2;
+  --accent3: #1e8a5a;
+  --warn:    #a07d18;
+  --mono:    'IBM Plex Mono', monospace;
+  --sans:    'IBM Plex Sans', sans-serif;
+  --serif:   'Libre Baskerville', serif;
+  font-family: var(--sans);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+[data-theme="dark"] .b2-embed {
+  --ink:   #ece8de;
+  --paper: #17140f;
+  --card:  #211d16;
+  --rule:  #332d22;
+  --muted: #a99d87;
+  --hint:  #a99d87;
+}
+
+/* ── Sections ── */
+.b2-embed .section { margin-bottom: 40px; }
+.b2-embed .section:last-child { margin-bottom: 0; }
+
+.b2-embed .section-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--hint);
+  margin-bottom: 6px;
+}
+
+.b2-embed .section-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.b2-embed .section-sub {
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ── Rule blocks ── */
+.b2-embed .rule-block { margin-bottom: 22px; }
+
+.b2-embed .rule-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.b2-embed .rule-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* ── Formula blocks ── */
+.b2-embed .formula {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--ink);
+  color: #d4c9b0;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.b2-embed .formula-row {
+  display: flex;
+  align-items: baseline;
+  padding: 10px 18px;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+
+.b2-embed .formula-row:last-child { border-bottom: none; }
+
+.b2-embed .formula-row.note-row {
+  padding: 9px 18px 10px;
+  background: rgba(255,255,255,.03);
+}
+
+.b2-embed .formula-sym {
+  width: 22px;
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.b2-embed .formula-row.pos .formula-sym { color: #7ec8a0; }
+.b2-embed .formula-row.neg .formula-sym { color: #f0856a; }
+.b2-embed .formula-row.q   .formula-sym { color: #79b8f7; }
+.b2-embed .formula-row.note-row .formula-sym { color: #5a5448; font-size: 12px; }
+
+.b2-embed .formula-body { flex: 1; line-height: 1.65; font-size: 13px; }
+.b2-embed .formula-row.pos .formula-body { color: #c8f0d8; }
+.b2-embed .formula-row.neg .formula-body { color: #fdd0c0; }
+.b2-embed .formula-row.q   .formula-body { color: #c0dcf8; }
+.b2-embed .formula-row.note-row .formula-body { color: #6a6258; font-style: italic; font-size: 12px; }
+
+.b2-embed .kw { color: #f0c060; font-weight: 500; }
+
+/* ── When-grid cards ── */
+.b2-embed .when-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.b2-embed .when-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 13px 15px;
+}
+
+.b2-embed .wc-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--hint);
+  margin-bottom: 3px;
+}
+
+.b2-embed .wc-rule {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 3px;
+  line-height: 1.4;
+}
+
+.b2-embed .wc-ua {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.3;
+}
+
+/* ── Examples table ── */
+.b2-embed .ex-table-wrap {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin-bottom: 16px;
+}
+
+.b2-embed .ex-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 420px;
+}
+
+.b2-embed .ex-table thead th {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--hint);
+  padding: 10px 16px 9px;
+  background: #f5f2ec;
+  border-bottom: 1px solid var(--rule);
+}
+
+.b2-embed .ex-table tbody tr { border-bottom: 1px solid #f0ece4; }
+.b2-embed .ex-table tbody tr:last-child { border-bottom: none; }
+.b2-embed .ex-table tbody tr:nth-child(even) { background: #fdfcf9; }
+.b2-embed .ex-table tbody tr:hover { background: #f5f0e6; }
+
+.b2-embed .ex-table td {
+  padding: 11px 16px;
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.b2-embed .ex-table td:first-child  { width: 42%; font-size: 14px; color: var(--ink); }
+.b2-embed .ex-table td:nth-child(2) { width: 36%; color: var(--muted); font-style: italic; font-size: 13.5px; }
+.b2-embed .ex-table td:nth-child(3) { width: 22%; font-size: 12px; color: var(--hint); }
+
+.b2-embed .hl {
+  font-weight: 700;
+  color: #b85020;
+  text-decoration: underline;
+  text-decoration-color: rgba(184,80,32,.3);
+  text-underline-offset: 2px;
+}
+
+/* ── Signal pills ── */
+.b2-embed .signal-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.b2-embed .sig {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #f0ece2;
+  color: #5a4e38;
+  border: 1px solid #ddd8cc;
+}
+
+/* ── Callouts ── */
+.b2-embed .callout {
+  display: flex;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.b2-embed .callout.warn { background: #fef9ec; border: 1px solid #f0d878; border-left: 4px solid var(--warn); }
+.b2-embed .callout.info { background: #eaf4fb; border: 1px solid #b0d4f0; border-left: 4px solid var(--accent2); }
+.b2-embed .callout.tip  { background: #edfaf3; border: 1px solid #9adec0; border-left: 4px solid var(--accent3); }
+.b2-embed .callout.err  { background: #fef0eb; border: 1px solid #f5b898; border-left: 4px solid var(--accent); }
+
+.b2-embed .callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 3px; }
+
+.b2-embed .callout-body strong {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.b2-embed .callout-body a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ── Compare cards ── */
+.b2-embed .compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.b2-embed .compare-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 13px 15px;
+}
+
+.b2-embed .cc-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  margin-bottom: 8px;
+}
+
+.b2-embed .cc-a .cc-label { color: var(--accent); }
+.b2-embed .cc-b .cc-label { color: var(--accent2); }
+
+.b2-embed .cc-line {
+  font-size: 13.5px;
+  line-height: 1.6;
+  margin-bottom: 5px;
+  padding-left: 10px;
+  border-left: 2px solid var(--rule);
+}
+
+/* ── Verb grids ── */
+.b2-embed .verb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.b2-embed .verb-group {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 11px 13px;
+}
+
+.b2-embed .verb-group-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--hint);
+  margin-bottom: 6px;
+}
+
+.b2-embed .verb-list {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink);
+  line-height: 1.9;
+}
+
+/* ── Topic card (explanation block) ── */
+.b2-embed .topic-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.b2-embed .topic-card-body {
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+.b2-embed .topic-card-body p { margin-bottom: 8px; }
+.b2-embed .topic-card-body p:last-child { margin-bottom: 0; }
+
+/* ── Diagrams ── */
+.b2-embed .diagram-wrap {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 16px 20px 12px;
+  margin-bottom: 16px;
+}
+
+.b2-embed .diagram-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--hint);
+  margin-bottom: 10px;
+}
+
+.b2-embed .diagram-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ── Conditional table ── */
+.b2-embed .cond-row {
+  display: grid;
+  grid-template-columns: 70px 1fr 1fr 1.3fr;
+  gap: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.b2-embed .cond-row:last-child { border-bottom: none; }
+
+.b2-embed .cond-cell {
+  padding: 9px 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.b2-embed .cond-head .cond-cell {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--hint);
+  background: #f5f2ec;
+  padding: 8px 10px;
+}
+
+.b2-embed .cond-type {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* ── Passive grid ── */
+.b2-embed .passive-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.b2-embed .passive-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  padding: 12px 14px;
+}
+
+.b2-embed .passive-tense {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--hint);
+  margin-bottom: 4px;
+}
+
+.b2-embed .passive-form {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.b2-embed .passive-ex {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .b2-embed .compare { grid-template-columns: 1fr; }
+  .b2-embed .passive-grid { grid-template-columns: 1fr; }
+  .b2-embed .cond-row { grid-template-columns: 56px 1fr 1fr; }
+  .b2-embed .cond-row .cond-cell:last-child { grid-column: 1/-1; border-top: 1px solid var(--rule); }
+}
+
+/* ── Dark mode (follows the app's own toggle) ── */
+[data-theme="dark"] .b2-embed .ex-table tbody tr:nth-child(even) { background: #28231a; }
+[data-theme="dark"] .b2-embed .callout.warn { background: #332c14; }
+[data-theme="dark"] .b2-embed .callout.info { background: #16222c; }
+[data-theme="dark"] .b2-embed .callout.tip  { background: #16261f; }
+[data-theme="dark"] .b2-embed .callout.err  { background: #2e1d15; }
+[data-theme="dark"] .b2-embed .formula      { background: #1c1a16; }
+[data-theme="dark"] .b2-embed .ex-table thead th { background: #2b2619; color: #a99d87; }
+[data-theme="dark"] .b2-embed .ex-table tbody tr:hover { background: #2e2819; }
+[data-theme="dark"] .b2-embed .cond-head .cond-cell { background: #2b2619; color: #a99d87; }
+[data-theme="dark"] .b2-embed .hl { color: #e8824a; }
