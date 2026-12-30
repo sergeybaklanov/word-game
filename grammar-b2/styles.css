@@ -569,25 +569,25 @@ main {
 .diagram-wrap svg text.th { font-size: 12px; font-weight: 600; fill: var(--ink); }
 .diagram-wrap svg text.ts { font-size: 10px; fill: var(--muted); }
 
-.diagram-wrap svg .c-gray rect, .diagram-wrap svg .c-gray polygon { fill: var(--rule); stroke: var(--hint); }
-.diagram-wrap svg .c-purple rect { fill: #f3eefc; stroke: #7c3aed; }
-.diagram-wrap svg .c-teal rect   { fill: #e6f7f6; stroke: #0f766e; }
-.diagram-wrap svg .c-amber rect  { fill: #fef9ec; stroke: var(--warn); }
-.diagram-wrap svg .c-blue rect   { fill: #eaf4fb; stroke: var(--accent2); }
-.diagram-wrap svg .c-green rect  { fill: #edfaf3; stroke: var(--accent3); }
-.diagram-wrap svg .c-coral rect  { fill: #fbe9e0; stroke: var(--accent); }
-.diagram-wrap svg .c-pink rect   { fill: #fdeef3; stroke: #be185d; }
-.diagram-wrap svg .c-red rect    { fill: #fdecea; stroke: #b91c1c; }
+.diagram-wrap svg .c-gray rect, .diagram-wrap svg .c-gray polygon, .diagram-wrap svg .c-gray circle, .diagram-wrap svg .c-gray ellipse { fill: var(--rule); stroke: var(--hint); }
+.diagram-wrap svg .c-purple rect, .diagram-wrap svg .c-purple polygon, .diagram-wrap svg .c-purple circle, .diagram-wrap svg .c-purple ellipse { fill: #f3eefc; stroke: #7c3aed; }
+.diagram-wrap svg .c-teal rect, .diagram-wrap svg .c-teal polygon, .diagram-wrap svg .c-teal circle, .diagram-wrap svg .c-teal ellipse     { fill: #e6f7f6; stroke: #0f766e; }
+.diagram-wrap svg .c-amber rect, .diagram-wrap svg .c-amber polygon, .diagram-wrap svg .c-amber circle, .diagram-wrap svg .c-amber ellipse  { fill: #fef9ec; stroke: var(--warn); }
+.diagram-wrap svg .c-blue rect, .diagram-wrap svg .c-blue polygon, .diagram-wrap svg .c-blue circle, .diagram-wrap svg .c-blue ellipse    { fill: #eaf4fb; stroke: var(--accent2); }
+.diagram-wrap svg .c-green rect, .diagram-wrap svg .c-green polygon, .diagram-wrap svg .c-green circle, .diagram-wrap svg .c-green ellipse  { fill: #edfaf3; stroke: var(--accent3); }
+.diagram-wrap svg .c-coral rect, .diagram-wrap svg .c-coral polygon, .diagram-wrap svg .c-coral circle, .diagram-wrap svg .c-coral ellipse  { fill: #fbe9e0; stroke: var(--accent); }
+.diagram-wrap svg .c-pink rect, .diagram-wrap svg .c-pink polygon, .diagram-wrap svg .c-pink circle, .diagram-wrap svg .c-pink ellipse    { fill: #fdeef3; stroke: #be185d; }
+.diagram-wrap svg .c-red rect, .diagram-wrap svg .c-red polygon, .diagram-wrap svg .c-red circle, .diagram-wrap svg .c-red ellipse     { fill: #fdecea; stroke: #b91c1c; }
 
 @media (prefers-color-scheme: dark) {
-  .diagram-wrap svg .c-purple rect { fill: #241f33; }
-  .diagram-wrap svg .c-teal rect   { fill: #14282a; }
-  .diagram-wrap svg .c-amber rect  { fill: #332c14; }
-  .diagram-wrap svg .c-blue rect   { fill: #16222c; }
-  .diagram-wrap svg .c-green rect  { fill: #16261f; }
-  .diagram-wrap svg .c-coral rect  { fill: #2e1d15; }
-  .diagram-wrap svg .c-pink rect   { fill: #2e1626; }
-  .diagram-wrap svg .c-red rect    { fill: #331616; }
+  .diagram-wrap svg .c-purple rect, .diagram-wrap svg .c-purple polygon, .diagram-wrap svg .c-purple circle, .diagram-wrap svg .c-purple ellipse { fill: #241f33; }
+  .diagram-wrap svg .c-teal rect, .diagram-wrap svg .c-teal polygon, .diagram-wrap svg .c-teal circle, .diagram-wrap svg .c-teal ellipse   { fill: #14282a; }
+  .diagram-wrap svg .c-amber rect, .diagram-wrap svg .c-amber polygon, .diagram-wrap svg .c-amber circle, .diagram-wrap svg .c-amber ellipse { fill: #332c14; }
+  .diagram-wrap svg .c-blue rect, .diagram-wrap svg .c-blue polygon, .diagram-wrap svg .c-blue circle, .diagram-wrap svg .c-blue ellipse   { fill: #16222c; }
+  .diagram-wrap svg .c-green rect, .diagram-wrap svg .c-green polygon, .diagram-wrap svg .c-green circle, .diagram-wrap svg .c-green ellipse { fill: #16261f; }
+  .diagram-wrap svg .c-coral rect, .diagram-wrap svg .c-coral polygon, .diagram-wrap svg .c-coral circle, .diagram-wrap svg .c-coral ellipse { fill: #2e1d15; }
+  .diagram-wrap svg .c-pink rect, .diagram-wrap svg .c-pink polygon, .diagram-wrap svg .c-pink circle, .diagram-wrap svg .c-pink ellipse   { fill: #2e1626; }
+  .diagram-wrap svg .c-red rect, .diagram-wrap svg .c-red polygon, .diagram-wrap svg .c-red circle, .diagram-wrap svg .c-red ellipse    { fill: #331616; }
 }
 
 /* ═══════════════════════════════════════════

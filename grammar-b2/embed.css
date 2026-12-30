@@ -391,15 +391,15 @@
 .b2-embed .diagram-wrap svg text.th { font-size: 12px; font-weight: 600; fill: var(--ink); }
 .b2-embed .diagram-wrap svg text.ts { font-size: 10px; fill: var(--muted); }
 
-.b2-embed .diagram-wrap svg .c-gray rect, .b2-embed .diagram-wrap svg .c-gray polygon { fill: var(--rule); stroke: var(--hint); }
-.b2-embed .diagram-wrap svg .c-purple rect { fill: #f3eefc; stroke: #7c3aed; }
-.b2-embed .diagram-wrap svg .c-teal rect   { fill: #e6f7f6; stroke: #0f766e; }
-.b2-embed .diagram-wrap svg .c-amber rect  { fill: #fef9ec; stroke: var(--warn); }
-.b2-embed .diagram-wrap svg .c-blue rect   { fill: #eaf4fb; stroke: var(--accent2); }
-.b2-embed .diagram-wrap svg .c-green rect  { fill: #edfaf3; stroke: var(--accent3); }
-.b2-embed .diagram-wrap svg .c-coral rect  { fill: #fbe9e0; stroke: var(--accent); }
-.b2-embed .diagram-wrap svg .c-pink rect   { fill: #fdeef3; stroke: #be185d; }
-.b2-embed .diagram-wrap svg .c-red rect    { fill: #fdecea; stroke: #b91c1c; }
+.b2-embed .diagram-wrap svg .c-gray rect, .b2-embed .diagram-wrap svg .c-gray polygon, .b2-embed .diagram-wrap svg .c-gray circle, .b2-embed .diagram-wrap svg .c-gray ellipse { fill: var(--rule); stroke: var(--hint); }
+.b2-embed .diagram-wrap svg .c-purple rect, .b2-embed .diagram-wrap svg .c-purple polygon, .b2-embed .diagram-wrap svg .c-purple circle, .b2-embed .diagram-wrap svg .c-purple ellipse { fill: #f3eefc; stroke: #7c3aed; }
+.b2-embed .diagram-wrap svg .c-teal rect, .b2-embed .diagram-wrap svg .c-teal polygon, .b2-embed .diagram-wrap svg .c-teal circle, .b2-embed .diagram-wrap svg .c-teal ellipse     { fill: #e6f7f6; stroke: #0f766e; }
+.b2-embed .diagram-wrap svg .c-amber rect, .b2-embed .diagram-wrap svg .c-amber polygon, .b2-embed .diagram-wrap svg .c-amber circle, .b2-embed .diagram-wrap svg .c-amber ellipse  { fill: #fef9ec; stroke: var(--warn); }
+.b2-embed .diagram-wrap svg .c-blue rect, .b2-embed .diagram-wrap svg .c-blue polygon, .b2-embed .diagram-wrap svg .c-blue circle, .b2-embed .diagram-wrap svg .c-blue ellipse    { fill: #eaf4fb; stroke: var(--accent2); }
+.b2-embed .diagram-wrap svg .c-green rect, .b2-embed .diagram-wrap svg .c-green polygon, .b2-embed .diagram-wrap svg .c-green circle, .b2-embed .diagram-wrap svg .c-green ellipse  { fill: #edfaf3; stroke: var(--accent3); }
+.b2-embed .diagram-wrap svg .c-coral rect, .b2-embed .diagram-wrap svg .c-coral polygon, .b2-embed .diagram-wrap svg .c-coral circle, .b2-embed .diagram-wrap svg .c-coral ellipse  { fill: #fbe9e0; stroke: var(--accent); }
+.b2-embed .diagram-wrap svg .c-pink rect, .b2-embed .diagram-wrap svg .c-pink polygon, .b2-embed .diagram-wrap svg .c-pink circle, .b2-embed .diagram-wrap svg .c-pink ellipse    { fill: #fdeef3; stroke: #be185d; }
+.b2-embed .diagram-wrap svg .c-red rect, .b2-embed .diagram-wrap svg .c-red polygon, .b2-embed .diagram-wrap svg .c-red circle, .b2-embed .diagram-wrap svg .c-red ellipse     { fill: #fdecea; stroke: #b91c1c; }
 
 /* ── Conditional table ── */
 .b2-embed .cond-row {
@@ -484,14 +484,14 @@
 [data-theme="dark"] .b2-embed .callout.tip  { background: #16261f; }
 [data-theme="dark"] .b2-embed .callout.err  { background: #2e1d15; }
 [data-theme="dark"] .b2-embed .formula      { background: #1c1a16; }
-[data-theme="dark"] .b2-embed .diagram-wrap svg .c-purple rect { fill: #241f33; }
-[data-theme="dark"] .b2-embed .diagram-wrap svg .c-teal rect   { fill: #14282a; }
-[data-theme="dark"] .b2-embed .diagram-wrap svg .c-amber rect  { fill: #332c14; }
-[data-theme="dark"] .b2-embed .diagram-wrap svg .c-blue rect   { fill: #16222c; }
-[data-theme="dark"] .b2-embed .diagram-wrap svg .c-green rect  { fill: #16261f; }
-[data-theme="dark"] .b2-embed .diagram-wrap svg .c-coral rect  { fill: #2e1d15; }
-[data-theme="dark"] .b2-embed .diagram-wrap svg .c-pink rect   { fill: #2e1626; }
-[data-theme="dark"] .b2-embed .diagram-wrap svg .c-red rect    { fill: #331616; }
+[data-theme="dark"] .b2-embed .diagram-wrap svg .c-purple rect, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-purple polygon, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-purple circle, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-purple ellipse { fill: #241f33; }
+[data-theme="dark"] .b2-embed .diagram-wrap svg .c-teal rect, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-teal polygon, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-teal circle, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-teal ellipse   { fill: #14282a; }
+[data-theme="dark"] .b2-embed .diagram-wrap svg .c-amber rect, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-amber polygon, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-amber circle, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-amber ellipse { fill: #332c14; }
+[data-theme="dark"] .b2-embed .diagram-wrap svg .c-blue rect, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-blue polygon, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-blue circle, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-blue ellipse   { fill: #16222c; }
+[data-theme="dark"] .b2-embed .diagram-wrap svg .c-green rect, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-green polygon, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-green circle, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-green ellipse { fill: #16261f; }
+[data-theme="dark"] .b2-embed .diagram-wrap svg .c-coral rect, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-coral polygon, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-coral circle, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-coral ellipse { fill: #2e1d15; }
+[data-theme="dark"] .b2-embed .diagram-wrap svg .c-pink rect, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-pink polygon, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-pink circle, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-pink ellipse   { fill: #2e1626; }
+[data-theme="dark"] .b2-embed .diagram-wrap svg .c-red rect, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-red polygon, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-red circle, [data-theme="dark"] .b2-embed .diagram-wrap svg .c-red ellipse    { fill: #331616; }
 [data-theme="dark"] .b2-embed .ex-table thead th { background: #2b2619; color: #a99d87; }
 [data-theme="dark"] .b2-embed .ex-table tbody tr:hover { background: #2e2819; }
 [data-theme="dark"] .b2-embed .cond-head .cond-cell { background: #2b2619; color: #a99d87; }
