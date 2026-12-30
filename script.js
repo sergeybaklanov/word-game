@@ -546,29 +546,19 @@ function renderGrammarSubtopics(body, topic) {
 
     const mixMatches = exercises
         .map((ex, i) => ({ ex, i }))
-        .filter(pair => pair.ex.group === 'mix');
+        .filter(pair => pair.ex.group === 'mix')
+        .sort((a, b) => (a.ex.difficulty || 1) - (b.ex.difficulty || 1));
     if (mixMatches.length) {
         const mixHeading = document.createElement('div');
         mixHeading.className = 'grammar-mix-heading';
         mixHeading.textContent = '🔀 Мікс — закріплення';
         body.appendChild(mixHeading);
 
-        const MIX_LEVEL_LABELS = {
-            1: '🟢 Рівень 1 — базовий',
-            2: '🟡 Рівень 2 — середній',
-            3: '🔴 Рівень 3 — складний',
-        };
-        [1, 2, 3].forEach(level => {
-            const levelMatches = mixMatches.filter(pair => (pair.ex.difficulty || 1) === level);
-            if (levelMatches.length) {
-                body.appendChild(buildExerciseBlock(
-                    levelMatches.map(pair => pair.ex),
-                    topic.id,
-                    levelMatches.map(pair => pair.i),
-                    MIX_LEVEL_LABELS[level],
-                ));
-            }
-        });
+        body.appendChild(buildExerciseBlock(
+            mixMatches.map(pair => pair.ex),
+            topic.id,
+            mixMatches.map(pair => pair.i),
+        ));
     }
 }
 
@@ -583,6 +573,9 @@ function buildGrammarCard(topic) {
         document.querySelectorAll('.grammar-card').forEach(other => {
             if (other !== card) other.open = false;
         });
+        // Closing the other card shifts the layout, so the viewport can end up
+        // showing the middle/end of this card instead of its top — re-anchor it.
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     const summary = document.createElement('summary');
