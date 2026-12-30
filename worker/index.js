@@ -17,14 +17,23 @@
  *                          Worker refuses to run against "main" or "master".
  *   ALLOWED_ORIGIN      - e.g. "https://sergeybaklanov.github.io"
  *
- * Known limitation (not implemented here, left for a future iteration):
- * there is no rate limiting (no KV/Durable Objects backing this Worker), which
- * is an acceptable trade-off for this small personal-project scope.
+ * Required KV binding (set in the Cloudflare dashboard under Worker Settings
+ * -> Bindings, see worker/README.md for details - this is a different kind
+ * of binding than the plain env vars above):
+ *   RATE_LIMIT_KV       - a Workers KV namespace, used to rate-limit /save.
+ *                          This Worker refuses to run (fail closed) if it is
+ *                          not bound.
  */
 
 const USER_ID_RE = /^[a-f0-9]{64}$/;
 const MAX_DATA_JSON_LENGTH = 200_000;
 const MAX_DISPLAY_NAME_LENGTH = 60;
+
+// --- Rate limiting (Workers KV, fixed window) -------------------------
+const RATE_LIMIT_USER_MAX = 1;
+const RATE_LIMIT_USER_WINDOW_SECONDS = 10;
+const RATE_LIMIT_IP_MAX = 20;
+const RATE_LIMIT_IP_WINDOW_SECONDS = 60;
 
 function corsHeaders(allowedOrigin) {
   return {
@@ -58,6 +67,60 @@ function utf8ToBase64(str) {
 function hasControlChars(str) {
   // eslint-disable-next-line no-control-regex
   return /[\x00-\x1F\x7F]/.test(str);
+}
+
+/**
+ * Fixed-window rate limiter backed by Workers KV. Returns
+ * { allowed: true } or { allowed: false, retryAfterSeconds } without ever
+ * throwing (a KV read/write failure is treated like any other transient
+ * error and logged, but does not crash the request).
+ *
+ * Stored value shape: { count: number, windowStart: <ms timestamp> }.
+ */
+async function checkRateLimit(kv, key, max, windowSeconds) {
+  const windowMs = windowSeconds * 1000;
+  const now = Date.now();
+
+  let current = null;
+  try {
+    const raw = await kv.get(key);
+    if (raw) current = JSON.parse(raw);
+  } catch (err) {
+    console.error("rate limiter KV get failed:", err);
+  }
+
+  let count;
+  let windowStart;
+  if (!current || typeof current.windowStart !== "number" || now - current.windowStart > windowMs) {
+    // Fresh window.
+    count = 1;
+    windowStart = now;
+  } else {
+    count = (current.count || 0) + 1;
+    windowStart = current.windowStart;
+  }
+
+  if (count > max) {
+    const retryAfterSeconds = Math.max(
+      1,
+      Math.ceil((windowStart + windowMs - now) / 1000)
+    );
+    return { allowed: false, retryAfterSeconds };
+  }
+
+  try {
+    // Workers KV enforces a minimum expirationTtl of 60s; the fixed-window
+    // boundary itself is enforced via the stored windowStart above, so the
+    // KV entry's TTL only needs to outlive the window for cleanup, not equal
+    // it exactly.
+    await kv.put(key, JSON.stringify({ count, windowStart }), {
+      expirationTtl: Math.max(windowSeconds, 60),
+    });
+  } catch (err) {
+    console.error("rate limiter KV put failed:", err);
+  }
+
+  return { allowed: true };
 }
 
 export default {
@@ -104,6 +167,34 @@ async function handleSave(request, env, cors) {
     );
   }
 
+  // Fail closed if the KV namespace used for rate limiting isn't bound -
+  // never silently allow unlimited requests just because the binding is
+  // missing.
+  if (!env.RATE_LIMIT_KV) {
+    console.error("RATE_LIMIT_KV is not bound");
+    return jsonResponse(
+      { ok: false, error: "server misconfigured: rate limiter not bound" },
+      500,
+      cors
+    );
+  }
+
+  // --- Per-IP rate limit (cheap, checked before body parsing) -------------
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const ipLimit = await checkRateLimit(
+    env.RATE_LIMIT_KV,
+    `rl:ip:${ip}`,
+    RATE_LIMIT_IP_MAX,
+    RATE_LIMIT_IP_WINDOW_SECONDS
+  );
+  if (!ipLimit.allowed) {
+    return jsonResponse(
+      { ok: false, error: "too many requests" },
+      429,
+      { ...cors, "Retry-After": String(ipLimit.retryAfterSeconds) }
+    );
+  }
+
   const contentType = request.headers.get("Content-Type") || "";
   if (!contentType.toLowerCase().includes("application/json")) {
     return jsonResponse(
@@ -132,6 +223,21 @@ async function handleSave(request, env, cors) {
       { ok: false, error: "userId must be a sha256 hex digest" },
       400,
       cors
+    );
+  }
+
+  // --- Per-userId rate limit (only after userId shape is validated) -------
+  const userLimit = await checkRateLimit(
+    env.RATE_LIMIT_KV,
+    `rl:user:${userId}`,
+    RATE_LIMIT_USER_MAX,
+    RATE_LIMIT_USER_WINDOW_SECONDS
+  );
+  if (!userLimit.allowed) {
+    return jsonResponse(
+      { ok: false, error: "too many requests" },
+      429,
+      { ...cors, "Retry-After": String(userLimit.retryAfterSeconds) }
     );
   }
 

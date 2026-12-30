@@ -132,7 +132,43 @@ After adding these, save/deploy again if the dashboard asks you to.
 
 ---
 
-## 5. Note your Worker's URL
+## 5. Create and bind the rate-limit KV namespace
+
+This step is different from step 4 above - it's not a plain text/secret
+variable, it's a **KV namespace binding**, which lives in a different part
+of the Cloudflare dashboard. The Worker uses this to rate-limit `/save`
+(so a script can't hammer it with requests) and will refuse to run without
+it. You don't need any prior knowledge of Cloudflare KV to do this - just
+follow the clicks below.
+
+1. In the Cloudflare dashboard left sidebar, go to **Workers & Pages**.
+2. Click **KV** (it may be listed directly, or nested under a "Storage &
+   Databases" section depending on your dashboard version).
+3. Click **Create namespace** (or **Create a namespace**).
+4. Give it a name, e.g. `wordup-rate-limit`, and click **Create** (or
+   **Add**).
+5. Go back to your Worker (**Workers & Pages** -> click on your Worker's
+   name, e.g. `wordup-sync`).
+6. Click **Settings** -> **Bindings** (older dashboards may call this
+   **Settings** -> **Variables** with a separate "KV Namespace Bindings"
+   section).
+7. Click **Add binding** -> choose **KV Namespace Binding** (this is a
+   different binding type than the plain text variables from step 4).
+8. Set **Variable name** to exactly `RATE_LIMIT_KV` (must match this exact
+   spelling and capitalization - the Worker code looks for it by this
+   name).
+9. Set **KV namespace** to the namespace you created in step 4 above
+   (e.g. `wordup-rate-limit`).
+10. Click **Save** (or **Deploy**) to apply the binding.
+
+If this binding is ever missing or misnamed, the Worker will fail closed
+and every `/save` request will get a `500 server misconfigured: rate
+limiter not bound` error - it will never silently allow unlimited requests
+instead.
+
+---
+
+## 6. Note your Worker's URL
 
 Your Worker will be reachable at a URL like:
 
@@ -161,9 +197,12 @@ the rest of the repo calls it yet.
   GitHub API error details in its HTTP responses (only generic error
   messages) - upstream error details are only written to Cloudflare's own
   Worker logs, viewable in the dashboard, for your own debugging.
-- It does not implement rate limiting (no KV/Durable Objects); this is a
-  known limitation that's acceptable for this small personal project, left
-  for a future iteration if ever needed.
+- It rate-limits `/save` using the `RATE_LIMIT_KV` namespace (see step 4a
+  below): at most 1 accepted write per 10 seconds per `userId`, and at most
+  20 accepted writes per 60 seconds per IP address. Requests over either
+  limit get a `429` response. If `RATE_LIMIT_KV` isn't bound, the Worker
+  fails closed (returns a `500` error) rather than allowing unlimited
+  requests.
 - It does not do email verification or any authentication beyond the CORS
   origin check and the `userId` format check - this is "soft" identification
   by design, not a bug.
