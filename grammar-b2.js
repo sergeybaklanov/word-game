@@ -1656,6 +1656,59 @@ const grammarB2Topics = [
         ],
         refPage: 'make-vs-do.html',
     },
+    {
+        id: 'parts-of-speech',
+        icon: '🔤',
+        title: 'Частини мови (Parts of Speech)',
+        summary: 'Дев\'ять частин мови англійської — назва, визначення, приклади і типові сигнальні закінчення для кожної. Довідкова база перед тим, як розбиратися з часами й структурами.',
+        subtopics: [
+            {
+                id: 'content-words',
+                label: 'Noun, Pronoun, Verb, Adjective, Adverb',
+                rules: [
+                    'Noun (іменник) називає особу, місце, річ або ідею — "teacher", "London", "happiness"; у реченні буває підметом або додатком. Типові закінчення: -tion/-sion, -ness, -ment, -ity, -er/-or.',
+                    'Pronoun (займенник) замінює іменник, щоб уникнути повторення — "she" замість "Anna", "it" замість "the book". Групи: particular (I/you/he), object (me/him/her), possessive (mine/his/hers), demonstrative (this/that/these/those).',
+                    'Verb (дієслово) виражає дію або стан — "run", "think", "be"; саме дієслово визначає час (tense) речення. Сигнали: -s (3-а особа), -ed (минулий), -ing (тривалий), модальні (can/must/should).',
+                    'Adjective (прикметник) описує іменник і відповідає на питання "який?" — "a tall man", "an interesting book". Типові закінчення: -ful, -less, -ous, -ive, -able/-ible.',
+                    'Adverb (прислівник) описує дієслово, прикметник, інший прислівник або ціле речення — "run quickly", "very tall", "Honestly, I forgot." Найтиповіше закінчення -ly, але не кожне слово на -ly — прислівник (friendly — прикметник) і не кожен прислівник має -ly (fast, well).',
+                ],
+                examples: [
+                    { en: 'The curious cat quickly jumped onto the old table.', uk: 'Допитливий кіт швидко застрибнув на старий стіл.' },
+                    { en: 'She gave it to them because they asked politely.', uk: 'Вона віддала це їм, бо вони ввічливо попросили.' },
+                    { en: 'This is a fast car, but she actually drives quite slowly.', uk: 'Це швидка машина, але насправді вона їздить досить повільно.' },
+                ],
+            },
+            {
+                id: 'function-words',
+                label: 'Preposition, Conjunction, Article & Determiner, Interjection',
+                rules: [
+                    'Preposition (прийменник) показує зв\'язок іменника з рештою речення за місцем, часом чи напрямком — "in the box", "at 5 o\'clock", "to the station". Детальніше — у темі Prepositions of Time, Place & Movement.',
+                    'Conjunction (сполучник) з\'єднує слова, групи слів або речення: coordinating (and, but, or, so) з\'єднує рівнозначні частини; subordinating (because, although, if, when) приєднує залежне речення.',
+                    'Article/Determiner (артикль/детермінатив) стоїть перед іменником і показує, чи він визначений, невизначений або скільки його — articles (a/an/the), demonstrative (this/that), possessive (my/her/their), quantifier (some/many/few). Детальніше — у темах Articles і Quantifiers & Partitives.',
+                    'Interjection (вигук) виражає раптову емоцію і стоїть окремо від граматичної структури речення, часто з окличним знаком — "Wow!", "Ouch!", "Oh no!"',
+                ],
+                examples: [
+                    { en: 'Wow! She finished the exam in under an hour.', uk: 'Овва! Вона закінчила іспит менш ніж за годину.' },
+                    { en: 'We stayed at home because it was raining heavily.', uk: 'Ми залишились вдома, бо сильно дощило.' },
+                ],
+            },
+        ],
+        exercises: [
+            { sentence: 'In "The dog barked loudly," the word "dog" is: ____.', answer: 'noun', hint: 'Називає істоту — підмет речення.', group: 'content-words' },
+            { sentence: 'In "The dog barked loudly," the word "barked" is: ____.', answer: 'verb', hint: 'Показує дію собаки.', group: 'content-words' },
+            { sentence: 'In "The dog barked loudly," the word "loudly" is: ____.', answer: 'adverb', hint: 'Описує, ЯК собака гавкав, — тобто саме дієслово.', group: 'content-words' },
+            { sentence: 'In "She is a very kind teacher," the word "kind" is: ____.', answer: 'adjective', hint: 'Описує іменник "teacher".', group: 'content-words' },
+            { sentence: 'In "He gave it to her," the word "it" is: ____.', answer: 'pronoun', hint: 'Замінює іменник, який уже згадувався.', group: 'content-words' },
+            { sentence: 'In "This is a fast car," the word "fast" is: ____.', answer: 'adjective', hint: 'Описує іменник "car" безпосередньо.', group: 'content-words' },
+            { sentence: 'In "She works fast," the word "fast" is: ____.', answer: 'adverb', hint: 'Описує, ЯК вона працює, — те саме слово, інша роль.', group: 'content-words' },
+            { sentence: 'In "We stayed at home because it was raining," the word "because" is: ____.', answer: 'conjunction', hint: 'З\'єднує два речення і пояснює причину.', group: 'function-words' },
+            { sentence: 'In "The keys are on the table," the word "on" is: ____.', answer: 'preposition', hint: 'Показує, ДЕ знаходяться ключі.', group: 'function-words' },
+            { sentence: 'In "Ouch! That really hurt," the word "Ouch" is: ____.', answer: 'interjection', hint: 'Виражає раптову емоцію і стоїть окремо від речення.', group: 'function-words' },
+            { sentence: 'In "I need some information," the word "some" is: ____.', answer: 'determiner', hint: 'Стоїть перед іменником і показує невизначену кількість.', group: 'function-words' },
+            { sentence: 'In "The cat is sleeping," the word "The" is: ____.', answer: 'article', hint: 'Особливий тип детермінатива — визначає конкретний іменник.', group: 'function-words' },
+        ],
+        refPage: 'parts-of-speech.html',
+    },
 ];
 
 export default grammarB2Topics;
