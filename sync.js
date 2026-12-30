@@ -102,6 +102,13 @@ function applyCloudData(data) {
     if (data.streak !== undefined) writeLocalJSON(STREAK_KEY, data.streak);
     if (data.grammarProgress !== undefined) writeLocalJSON(GRAMMAR_PROGRESS_KEY, data.grammarProgress);
     if (data.planProgress !== undefined) writeLocalJSON(PLAN_PROGRESS_KEY, data.planProgress);
+    // Mark local state as caught up, or the next load sees no local-change
+    // timestamp, treats the cloud as newer again, and reloads forever.
+    try {
+        localStorage.setItem(LAST_LOCAL_CHANGE_KEY, String(Date.now()));
+    } catch {
+        // localStorage unavailable - best effort only
+    }
 }
 
 function isWorkerUrlConfigured() {
