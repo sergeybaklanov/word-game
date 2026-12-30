@@ -273,7 +273,7 @@ function checkExercise(item, input, feedback, answer, topicId, index) {
     return correct;
 }
 
-function buildExerciseBlock(exercises, topicId, indices) {
+function buildExerciseBlock(exercises, topicId, indices, headingText) {
     const realIndices = indices || exercises.map((_, i) => i);
     const savedProgress = (loadGrammarProgress()[topicId]) || {};
     let restoredCount = 0;
@@ -284,7 +284,7 @@ function buildExerciseBlock(exercises, topicId, indices) {
 
     const heading = document.createElement('div');
     heading.className = 'exercise-heading';
-    heading.textContent = 'Практичні вправи';
+    heading.textContent = headingText || 'Практичні вправи';
     wrap.appendChild(heading);
 
     const entries = exercises.map((ex, index) => {
@@ -552,7 +552,23 @@ function renderGrammarSubtopics(body, topic) {
         mixHeading.className = 'grammar-mix-heading';
         mixHeading.textContent = '🔀 Мікс — закріплення';
         body.appendChild(mixHeading);
-        body.appendChild(buildExerciseBlock(mixMatches.map(pair => pair.ex), topic.id, mixMatches.map(pair => pair.i)));
+
+        const MIX_LEVEL_LABELS = {
+            1: '🟢 Рівень 1 — базовий',
+            2: '🟡 Рівень 2 — середній',
+            3: '🔴 Рівень 3 — складний',
+        };
+        [1, 2, 3].forEach(level => {
+            const levelMatches = mixMatches.filter(pair => (pair.ex.difficulty || 1) === level);
+            if (levelMatches.length) {
+                body.appendChild(buildExerciseBlock(
+                    levelMatches.map(pair => pair.ex),
+                    topic.id,
+                    levelMatches.map(pair => pair.i),
+                    MIX_LEVEL_LABELS[level],
+                ));
+            }
+        });
     }
 }
 
@@ -561,6 +577,13 @@ function buildGrammarCard(topic) {
     card.className = 'grammar-card';
     if (topic.id) card.dataset.topicId = topic.id;
     card.dataset.searchText = `${topic.title} ${topic.titleEn || ''}`.toLowerCase();
+
+    card.addEventListener('toggle', () => {
+        if (!card.open) return;
+        document.querySelectorAll('.grammar-card').forEach(other => {
+            if (other !== card) other.open = false;
+        });
+    });
 
     const summary = document.createElement('summary');
     summary.innerHTML = `<span class="grammar-icon">${topic.icon || '📘'}</span><span class="grammar-title-block"><span>${topic.title}</span>${topic.titleEn ? `<span class="grammar-title-en">${topic.titleEn}</span>` : ''}</span>`;
