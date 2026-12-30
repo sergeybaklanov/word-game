@@ -3,6 +3,7 @@ import grammarTopics from './grammar.js';
 import grammarB2Topics from './grammar-b2.js';
 import studyPlan from './plan.js';
 import * as srs from './srs.js';
+import { initSync, scheduleSync } from './sync.js';
 
 const SESSION_SIZE = 5;
 const THEME_KEY = 'wordGameTheme';
@@ -236,6 +237,7 @@ function recordExerciseResult(topicId, index, correct) {
     if (!progress[topicId]) progress[topicId] = {};
     progress[topicId][index] = correct;
     saveGrammarProgress(progress);
+    scheduleSync();
     refreshRoadmap();
 }
 
@@ -247,17 +249,24 @@ function getTopicExerciseStats(topicId, total) {
     return { correct, attempted, total };
 }
 
-function checkExercise(item, input, feedback, answer, topicId, index) {
-    const correct = isCorrectAnswer(input.value, answer);
+function applyExerciseResult(item, feedback, correct, answer) {
     item.classList.remove('exercise-correct', 'exercise-wrong');
     item.classList.add(correct ? 'exercise-correct' : 'exercise-wrong');
     feedback.textContent = correct ? '✓ Правильно' : `✗ Правильна відповідь: ${answer.split('/')[0].trim()}`;
+}
+
+function checkExercise(item, input, feedback, answer, topicId, index) {
+    const correct = isCorrectAnswer(input.value, answer);
+    applyExerciseResult(item, feedback, correct, answer);
     recordExerciseResult(topicId, index, correct);
     return correct;
 }
 
 function buildExerciseBlock(exercises, topicId, indices) {
     const realIndices = indices || exercises.map((_, i) => i);
+    const savedProgress = (loadGrammarProgress()[topicId]) || {};
+    let restoredCount = 0;
+    let restoredCorrect = 0;
 
     const wrap = document.createElement('div');
     wrap.className = 'exercise-block';
@@ -295,6 +304,13 @@ function buildExerciseBlock(exercises, topicId, indices) {
         feedback.className = 'exercise-feedback';
         item.appendChild(feedback);
 
+        const savedResult = savedProgress[realIndices[index]];
+        if (savedResult !== undefined) {
+            applyExerciseResult(item, feedback, savedResult, ex.answer);
+            restoredCount++;
+            if (savedResult) restoredCorrect++;
+        }
+
         const runCheck = () => checkExercise(item, input, feedback, ex.answer, topicId, realIndices[index]);
         input.addEventListener('keydown', e => {
             if (e.key === 'Enter') runCheck();
@@ -314,6 +330,9 @@ function buildExerciseBlock(exercises, topicId, indices) {
 
     const scoreEl = document.createElement('span');
     scoreEl.className = 'exercise-score';
+    if (restoredCount > 0) {
+        scoreEl.textContent = `${restoredCorrect} / ${checkers.length} правильно`;
+    }
 
     checkBtn.addEventListener('click', () => {
         const correctCount = checkers.filter(runCheck => runCheck()).length;
@@ -913,6 +932,7 @@ function renderPlan() {
             const p = loadPlanProgress();
             p[dayPlan.day] = checkbox.checked;
             savePlanProgress(p);
+            scheduleSync();
             renderPlan();
         });
 
@@ -955,6 +975,7 @@ function renderPlan() {
 }
 
 function initComponents() {
+    initSync();
     wireTheme();
     renderCategoryChips();
     wireModeToggle();

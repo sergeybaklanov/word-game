@@ -1,3 +1,5 @@
+import { scheduleSync } from './sync.js';
+
 const STORAGE_KEY = 'wordGameSRS.v1';
 const STREAK_KEY = 'wordGameStreak.v1';
 
@@ -56,6 +58,7 @@ export function recordResult(pair, correct) {
         lastResult: correct ? 'correct' : 'wrong',
     };
     saveJSON(STORAGE_KEY, state);
+    scheduleSync();
     touchStreak();
 }
 
@@ -113,6 +116,7 @@ export function touchStreak() {
     streak.count = streak.lastDate === yesterday ? streak.count + 1 : 1;
     streak.lastDate = today;
     saveJSON(STREAK_KEY, streak);
+    scheduleSync();
     return streak;
 }
 
