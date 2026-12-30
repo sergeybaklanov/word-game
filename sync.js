@@ -25,6 +25,12 @@ const DEBOUNCE_MS = 4000;
 const STATUS_VISIBLE_MS = 3000;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_NAME_LENGTH = 60;
+// Minimum time (ms) that must elapse between the sign-in form rendering and
+// its submission for the submission to be treated as human. A bot that
+// fills and submits the form immediately after it appears is rejected
+// silently; a real person pasting a name/email very quickly is not affected
+// by this (chosen conservatively, well under what a human needs to type).
+const MIN_SUBMIT_DELAY_MS = 800;
 
 let debounceTimer = null;
 let statusFadeTimer = null;
@@ -209,13 +215,21 @@ function renderSignInBar() {
     const container = ensureSyncBarEl();
     container.innerHTML = '';
 
+    // Anti-bot: timestamp the moment this form appears. Checked against
+    // submit time in handleSignInSubmit. This is a lightweight deterrent
+    // against naive form-filling bots only - it does nothing against
+    // someone calling the Worker's /save endpoint directly (that's what
+    // the Worker-side rate limiting is for).
+    const renderedAt = Date.now();
+
     const form = document.createElement('form');
     form.className = 'sync-form';
     form.noValidate = true;
 
     const label = document.createElement('span');
     label.className = 'sync-label';
-    label.textContent = 'Зберігати прогрес на всіх пристроях:';
+    label.textContent = 'Зберегти/відновити прогрес на цьому пристрої:';
+    label.title = 'Уведи ім\u2019я та email. Якщо ти вже використовував ці дані на іншому пристрої \u2014 твій прогрес підтягнеться сюди автоматично.';
 
     const nameInput = document.createElement('input');
     nameInput.type = 'text';
@@ -230,6 +244,18 @@ function renderSignInBar() {
     emailInput.placeholder = 'email';
     emailInput.setAttribute('aria-label', 'Email');
 
+    // Honeypot: a field real users never see or fill in, but that a naive
+    // form-filling bot is likely to populate automatically. If it has any
+    // value on submit, the submission is silently dropped. Not a security
+    // boundary - see note above.
+    const honeypotInput = document.createElement('input');
+    honeypotInput.type = 'text';
+    honeypotInput.name = 'website';
+    honeypotInput.className = 'sync-honeypot';
+    honeypotInput.tabIndex = -1;
+    honeypotInput.autocomplete = 'off';
+    honeypotInput.setAttribute('aria-hidden', 'true');
+
     const submitBtn = document.createElement('button');
     submitBtn.type = 'submit';
     submitBtn.className = 'sync-btn';
@@ -238,6 +264,7 @@ function renderSignInBar() {
     form.appendChild(label);
     form.appendChild(nameInput);
     form.appendChild(emailInput);
+    form.appendChild(honeypotInput);
     form.appendChild(submitBtn);
 
     const errorEl = document.createElement('span');
@@ -248,6 +275,18 @@ function renderSignInBar() {
 
     form.addEventListener('submit', (e) => {
         e.preventDefault();
+
+        if (honeypotInput.value) {
+            // Bot-like: silently abort, no error shown, no sign-in attempt.
+            form.reset();
+            return;
+        }
+        if (Date.now() - renderedAt < MIN_SUBMIT_DELAY_MS) {
+            // Bot-like: submitted implausibly fast after the form appeared.
+            form.reset();
+            return;
+        }
+
         handleSignInSubmit(nameInput.value, emailInput.value, errorEl);
     });
 }
