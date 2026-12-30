@@ -9,6 +9,7 @@ const THEME_KEY = 'wordGameTheme';
 const PLAN_PROGRESS_KEY = 'wordGamePlanProgress.v1';
 const GRAMMAR_PROGRESS_KEY = 'wordGameGrammarProgress.v1';
 const GRAMMAR_ROADMAP = [
+    { stage: 'Основи', topicIds: ['parts-of-speech'] },
     { stage: 'Часи', topicIds: ['present-tenses', 'past-tenses', 'future-tenses', 'stative-verbs', 'tense-contrasts'] },
     { stage: 'Структури', topicIds: ['conditionals', 'reported-speech', 'passive-voice', 'modal-verbs', 'causative', 'participle-clauses'] },
     { stage: 'Нюанси значення', topicIds: ['past-habits', 'be-get-used-to', 'wishes-regrets', 'future-plans'] },
