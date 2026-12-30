@@ -613,6 +613,7 @@ const grammarB2Topics = [
                 id: 'be-get-used-to',
                 label: 'Be used to / Get used to',
                 rules: [
+                    '🧠 Як запам\'ятати: be used to = вже "на місці" (стан), get used to = "в дорозі туди" (процес), used to (без -ing) = спогад про те, чого вже немає. Напр.: I\'m used to the noise (стан) → I\'m getting used to the noise (процес) → I used to live there (минуле).',
                     'be used to + V-ing/іменник — СТАН: підмет уже звик до чогось, вважає це нормальним. Часова форма be визначає коли: am/is/are used to (зараз), was/were used to (у минулому). Після "used to" тут завжди герундій або іменник, НЕ bare infinitive!',
                     'get used to + V-ing/іменник — ПРОЦЕС: зміна стану з часом, "звикати" (а не вже звик). "It took me months to get used to the noise" = процес тривав місяці.',
                     'used to + V (bare infinitive, без -ing) — зовсім інша структура: минула звичка/стан, якого вже немає (детальніше — тема "Минулі звички та плани"). Не плутати форму: used to LIVE (bare inf.) ≠ used to LIVING / be used to LIVING (gerund).',
@@ -1397,6 +1398,7 @@ const grammarB2Topics = [
                 id: 'general-rules',
                 label: 'General rules',
                 rules: [
+                    '🧠 Як запам\'ятати: a/an = "один із багатьох, про якого я ще не казав"; the = "той самий, про якого ми вже говорили" — якщо можна сказати "той самий", став the. Напр.: I bought a book. The book was great.',
                     'a/an — перше згадування обчислюваного іменника в однині: "I bought a book." Потім "the" при повторному згадуванні: "The book was great."',
                     'Множина/незлічувані іменники без артикля = загальне твердження: "Dogs are loyal." З "the" — конкретна, визначена група: "The dogs next door bark all night."',
                     'Без артикля: прийоми їжі (have breakfast), транспорт після by (by car/bus), установи у звичній функції (go to school/hospital/prison). З "the" — коли йдеться про саму будівлю: "go to the school to meet a teacher".',
@@ -1411,6 +1413,7 @@ const grammarB2Topics = [
                 id: 'geographic-special',
                 label: 'Geographic names & special cases',
                 rules: [
+                    '🧠 Як запам\'ятати: the любить "групи" й "потоки" — групи островів/країн, річки, океани, гірські хребти. Одна країна чи одна гора в артиклі не потребує. Напр.: the Netherlands, the Nile, the Alps — but Everest (без the).',
                     'Географічні назви: без артикля — більшість країн/міст/континентів. З "the" — множинні назви країн (the Netherlands), річки/океани (the Nile, the Pacific), гірські хребти (the Alps), пустелі (the Sahara). Окремі вершини (Everest) — без артикля.',
                     '"the" із найвищим ступенем порівняння, порядковими числівниками й унікальними об\'єктами: the best, the first, the sun, the internet.',
                     '"the" + національність (прикметник) = люди цієї нації: "the French" (французи). Та ж форма перед іменником без "the" = просто прикметник: "French cuisine".',
@@ -1700,6 +1703,7 @@ const grammarB2Topics = [
                 id: 'time-prepositions',
                 label: 'Time',
                 rules: [
+                    '🧠 Як запам\'ятати: чим точніший момент — тим "вужчий" прийменник: AT (крапка на годиннику) → ON (день у календарі) → IN (місяць чи рік, що оточує все інше). Напр.: at 5pm, on Monday, in July.',
                     'AT — точний момент або точка (at 5pm, at night, at the moment, at Christmas, at the bus stop). ON — дні, дати, поверхні (on Monday, on July 4th, on the table, on the wall). IN — місяці, роки, сезони, частини доби, замкнений простір (in May, in 2020, in the morning, in winter, in London).',
                     'FOR + тривалість у часі (for two hours). SINCE + початкова точка в минулому (since Monday). DURING + подія/період, у межах якого щось відбувається (during the meeting). BY + дедлайн — дія має бути завершена до цього моменту (by Friday). UNTIL + дедлайн — дія триває аж до цього моменту (until Friday).',
                     '"In time" (вчасно, із запасом, щоб встигнути) проти "on time" (точно за розкладом, без запізнення): "We arrived in time for the show." / "The train left on time."',
@@ -1714,6 +1718,7 @@ const grammarB2Topics = [
                 id: 'place-prepositions',
                 label: 'Place',
                 rules: [
+                    '🧠 Як запам\'ятати: уяви розмір "контейнера" — AT — крапка на карті (конкретне місце), ON — поверхня (стоїш на ній), IN — замкнений простір (перебуваєш усередині). Напр.: at the door, on the table, in the room.',
                     'Громадський/великий транспорт — з ON (on the bus/train/plane/bike); невеликий закритий транспорт — з IN (in a car/taxi).',
                     'BETWEEN — між двома конкретними об\'єктами або межами. AMONG — серед групи з трьох і більше, без чіткого розмежування: "Sit between Tom and Jerry." / "She felt safe among friends."',
                     'IN FRONT OF, BEHIND, NEXT TO, OPPOSITE — просторові відношення між об\'єктами.',
@@ -1728,6 +1733,7 @@ const grammarB2Topics = [
                 id: 'movement-prepositions',
                 label: 'Movement',
                 rules: [
+                    '🧠 Як запам\'ятати: намалюй подумки стрілку руху — TO веде прямо до цілі, TOWARDS лише вказує напрямок; INTO/ONTO — рух усередину чи на поверхню, OUT OF/OFF — рух геть звідти. Напр.: walk to the station, drive towards the city, jump into the pool.',
                     'TO — рух до кінцевої точки (досягнення мети). TOWARDS — загальний напрямок руху, не обов\'язково досягнення: "She walked to the station." / "He walked towards the park."',
                     'INTO (рух всередину) — ONTO (рух на поверхню) — OUT OF (рух назовні) — OFF (рух із поверхні): "He jumped into the pool." / "She climbed onto the roof." / "They ran out of the building." / "He fell off the ladder."',
                     'THROUGH (крізь щось) — ACROSS (поперек поверхні/простору) — ALONG (вздовж чогось) — PAST (мимо чогось): "walk through the forest" / "swim across the lake" / "walk along the beach" / "drive past the shop."',
@@ -1894,6 +1900,7 @@ const grammarB2Topics = [
                 id: 'gerund-only',
                 label: 'Verb + Gerund only',
                 rules: [
+                    '🧠 Як запам\'ятати: герундій (-ing) описує дію як "річ", що вже відбувається чи є звичною ідеєю — уяви фото процесу в дії. Напр.: I enjoy reading. Smoking damages your health.',
                     'Ці дієслова приймають ТІЛЬКИ герундій (-ing), ніколи "to + V": enjoy, dislike, can\'t stand, can\'t help, consider, imagine, admit, deny, suggest, risk, mind, finish, avoid, miss, delay, postpone, give up, keep (on), resist, practise.',
                     'Герундій тут поводиться як іменник — підмет або додаток головного дієслова: "Smoking damages your health." (підмет) / "I enjoy reading." (додаток).',
                     'Той самий принцип діє ПІСЛЯ БУДЬ-ЯКОГО прийменника — завжди герундій, ніколи інфінітив: interested in, good/bad at, afraid of, look forward to + V-ing. "To" тут — прийменник, а не частка інфінітива (той самий трюк, що й у темі "Be used to / Get used to").',
@@ -1908,6 +1915,7 @@ const grammarB2Topics = [
                 id: 'infinitive-only',
                 label: 'Verb + Infinitive only',
                 rules: [
+                    '🧠 Як запам\'ятати: інфінітив (to + V) дивиться "вперед" — на план чи намір, що ще не здійснився. Напр.: She decided to study medicine.',
                     'Ці дієслова приймають ТІЛЬКИ інфінітив (to + V), ніколи герундій: want, decide, agree, promise, plan, hope, refuse, manage, afford, offer, pretend, learn, seem, appear, arrange, fail, threaten, expect, would like/love/prefer.',
                     'Корисна (але не строга) підказка: ці дієслова часто дивляться "вперед" — виражають намір, рішення чи план, що ще не здійснився: decide/plan/hope/promise.',
                 ],
@@ -1996,6 +2004,7 @@ const grammarB2Topics = [
                 id: 'make-collocations',
                 label: 'MAKE — creating/producing',
                 rules: [
+                    '🧠 Як запам\'ятати: MAKE — щось з\'являється "з нуля" (рішення, план, безлад) — уяви, що буквально створюєш це руками. Напр.: make a decision, make a plan, make a mess.',
                     'MAKE вживається, коли щось СТВОРЮЄТЬСЯ або ВИНИКАЄ як результат: make a decision, make a plan, make an arrangement, make progress, make a difference, make an effort, make a mistake, make a promise, make a suggestion, make friends, make money, make noise, make a mess, make sure.',
                     'Make часто поєднується зі словами, що описують РЕЗУЛЬТАТ розумової чи творчої дії (рішення, помилка, прогрес, план), а не буденну фізичну роботу.',
                     'Класичний виняток: "make the bed" (застелити ліжко) — фізична буденна дія, але вживається MAKE, бо йдеться про "надання охайного вигляду".',
@@ -2009,6 +2018,7 @@ const grammarB2Topics = [
                 id: 'do-collocations',
                 label: 'DO — performing an action/task',
                 rules: [
+                    '🧠 Як запам\'ятати: DO — виконуєш завдання чи обов\'язок, нічого нового не створюючи — просто "роби те, що треба". Напр.: do the shopping, do your homework, do a favour.',
                     'DO вживається для ЗАГАЛЬНИХ дій, роботи, завдань — без наголосу на кінцевому продукті: do homework, do the shopping, do the washing-up, do the ironing, do a favour, do business, do some research, do your best, do exercise, do nothing, do well/badly, do your job.',
                     '"Do" часто означає "дія загалом", без конкретизації: "What are you doing?" / "I\'m not doing anything special."',
                 ],
