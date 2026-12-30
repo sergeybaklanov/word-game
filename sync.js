@@ -153,7 +153,9 @@ function pushProgress() {
 
 async function pullProgress(user) {
     try {
-        const res = await fetch(RAW_DATA_URL_BASE + user.userId + '.json');
+        // cache: 'no-store' avoids a stale cached 404 from a previous pull
+        // (before this user had ever synced) masking real data that exists now.
+        const res = await fetch(RAW_DATA_URL_BASE + user.userId + '.json', { cache: 'no-store' });
         if (res.status === 404) return;
         if (!res.ok) {
             console.warn('WordUp sync: pull failed with status', res.status);
