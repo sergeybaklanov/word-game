@@ -241,6 +241,17 @@ function recordExerciseResult(topicId, index, correct) {
     refreshRoadmap();
 }
 
+function clearExerciseResults(topicId, indices) {
+    if (!topicId) return;
+    const progress = loadGrammarProgress();
+    const topicProgress = progress[topicId];
+    if (!topicProgress) return;
+    indices.forEach(index => delete topicProgress[index]);
+    saveGrammarProgress(progress);
+    scheduleSync();
+    refreshRoadmap();
+}
+
 function getTopicExerciseStats(topicId, total) {
     const progress = loadGrammarProgress();
     const topicProgress = progress[topicId] || {};
@@ -276,7 +287,7 @@ function buildExerciseBlock(exercises, topicId, indices) {
     heading.textContent = 'Практичні вправи';
     wrap.appendChild(heading);
 
-    const checkers = exercises.map((ex, index) => {
+    const entries = exercises.map((ex, index) => {
         const item = document.createElement('div');
         item.className = 'exercise-item';
 
@@ -317,8 +328,9 @@ function buildExerciseBlock(exercises, topicId, indices) {
         });
 
         wrap.appendChild(item);
-        return runCheck;
+        return { item, input, feedback, runCheck };
     });
+    const checkers = entries.map(entry => entry.runCheck);
 
     const actions = document.createElement('div');
     actions.className = 'exercise-actions';
@@ -339,7 +351,24 @@ function buildExerciseBlock(exercises, topicId, indices) {
         scoreEl.textContent = `${correctCount} / ${checkers.length} правильно`;
     });
 
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'exercise-reset-btn';
+    resetBtn.textContent = '↺ Скинути прогрес';
+
+    resetBtn.addEventListener('click', () => {
+        if (!confirm('Скинути прогрес цієї вправи? Усі введені відповіді та позначки правильно/неправильно буде видалено.')) return;
+        clearExerciseResults(topicId, realIndices);
+        entries.forEach(({ item, input, feedback }) => {
+            input.value = '';
+            item.classList.remove('exercise-correct', 'exercise-wrong');
+            feedback.textContent = '';
+        });
+        scoreEl.textContent = '';
+    });
+
     actions.appendChild(checkBtn);
+    actions.appendChild(resetBtn);
     actions.appendChild(scoreEl);
     wrap.appendChild(actions);
 

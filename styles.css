@@ -1023,6 +1023,21 @@ li.wrong {
     cursor: pointer;
 }
 
+.exercise-reset-btn {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--danger);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.exercise-reset-btn:hover {
+    background: var(--danger-soft);
+}
+
 .exercise-score {
     font-size: 13px;
     font-weight: 700;
