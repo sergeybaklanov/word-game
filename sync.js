@@ -11,8 +11,7 @@
  * localStorage keys directly to avoid any import cycle.
  */
 
-// TODO: replace with your deployed Worker URL from worker/README.md step 5 — sync silently no-ops until this is set.
-export const WORKER_URL = 'https://REPLACE-ME.workers.dev';
+export const WORKER_URL = 'https://wordup-sync.sergeybaklanov468.workers.dev';
 
 const COOKIE_NAME = 'wordupSyncUser';
 const SRS_KEY = 'wordGameSRS.v1';
